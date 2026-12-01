@@ -22,6 +22,16 @@ export function CompanyPage() {
       );
     }
 
+    const pageUrl = `${window.location.origin}/`;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute("href", pageUrl);
+    }
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) {
+      ogUrl.setAttribute("content", pageUrl);
+    }
+
     ScrollTrigger.refresh();
   }, []);
 

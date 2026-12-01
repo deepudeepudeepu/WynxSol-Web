@@ -18,6 +18,16 @@ export function RestaurantAiPage() {
       );
     }
 
+    const pageUrl = `${window.location.origin}/restaurant-ai`;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute("href", pageUrl);
+    }
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) {
+      ogUrl.setAttribute("content", pageUrl);
+    }
+
     ScrollTrigger.refresh();
   }, []);
 
