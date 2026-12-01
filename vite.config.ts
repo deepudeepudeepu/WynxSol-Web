@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-const DEFAULT_SITE_URL = "https://wynxsol.com";
+const DEFAULT_SITE_URL = "https://wynxsol.pages.dev";
 
 function getSiteUrl(): string {
   const raw = process.env.VITE_SITE_URL?.trim();
