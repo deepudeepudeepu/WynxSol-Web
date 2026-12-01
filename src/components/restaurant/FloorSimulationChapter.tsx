@@ -363,7 +363,7 @@ export function FloorSimulationChapter() {
               </button>
               <button
                 type="button"
-                className="btn btn--chrome btn--sm"
+                className="btn btn--crimson btn--sm"
                 onClick={() =>
                   openWhatsApp("Hi Wynx Solutions, I'd like to discuss the Restaurant Intelligence solution.")
                 }
@@ -371,6 +371,30 @@ export function FloorSimulationChapter() {
                 Discuss This Solution
               </button>
             </div>
+          </div>
+
+          <div className="sim-value-strip" aria-label="Core restaurant vision capabilities">
+            <article className="sim-value-card">
+              <span className="sim-value-card__kicker">01 // Automated Escalation</span>
+              <h3 className="sim-value-card__title">Dwell Threshold Tracking</h3>
+              <p className="sim-value-card__desc">
+                Starts per-table wait timers on arrival and triggers deterministic alerts when the 15-minute limit passes.
+              </p>
+            </article>
+            <article className="sim-value-card">
+              <span className="sim-value-card__kicker">02 // Staff Dispatch</span>
+              <h3 className="sim-value-card__title">Closed-Loop Handoffs</h3>
+              <p className="sim-value-card__desc">
+                Routes waiter attention during delays and dispatches clearing teams immediately after guests depart.
+              </p>
+            </article>
+            <article className="sim-value-card">
+              <span className="sim-value-card__kicker">03 // Privacy Geometry</span>
+              <h3 className="sim-value-card__title">Zero Facial Recognition</h3>
+              <p className="sim-value-card__desc">
+                Reads anonymous table zones and seat presence purely from spatial geometry — zero customer tracking.
+              </p>
+            </article>
           </div>
         </div>
       </section>
@@ -382,20 +406,10 @@ export function FloorSimulationChapter() {
         aria-label="Interactive Restaurant Operations Simulation"
       >
         <div className="container">
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: "1rem",
-              marginBottom: "1rem",
-            }}
-          >
+          <div className="sim-topbar">
             <div
               className="sim-stage-pills"
               id="sim-stage-pills"
-              style={{ marginBottom: 0 }}
               role="tablist"
               aria-label="Simulation steps"
             >
@@ -418,7 +432,7 @@ export function FloorSimulationChapter() {
             <div className="sim-transport">
               <button
                 type="button"
-                className="btn btn--chrome btn--sm"
+                className="btn btn--crimson btn--sm"
                 id="sim-play-pause-btn"
                 aria-pressed={isPlaying}
                 onClick={handlePlayPause}
@@ -445,259 +459,320 @@ export function FloorSimulationChapter() {
           </div>
 
           <div className="sim-arena">
-            <div className="sim-hud-bar">
-              <div>
-                <strong style={{ display: "block", fontSize: "15px" }} id="sim-hud-title">
-                  {stageMeta.title}
-                </strong>
-                <span style={{ fontSize: "12px", color: "rgba(255, 255, 255, 0.72)" }} id="sim-hud-status">
-                  {statusBanner}
-                </span>
-              </div>
-              <button
-                type="button"
-                className="btn btn--chrome btn--sm"
-                id="sim-primary-action"
-                onClick={handleSkip}
-              >
-                {stageMeta.cta}
-              </button>
-            </div>
-
-            <div
-              className="sim-telemetry-trail"
-              id="sim-telemetry-trail"
-              aria-label="12-step simulated computer vision event sequence"
-            >
-              {TELEMETRY_12_STEPS.map((lbl, idx) => (
-                <span
-                  key={lbl}
-                  className={`sim-telemetry-chip${idx < activeTelemetryMax ? " is-active" : ""}`}
-                >
-                  {lbl}
-                </span>
-              ))}
-            </div>
-
-            <div className="sim-insights-strip" aria-label="Simulated operational metrics">
-              <div className="sim-insight-cell">
-                <div className="sim-insight-cell__label">Occupied Tables</div>
-                <div className="sim-insight-cell__val" id="dash-occupied">
-                  {occupiedCount} / {tables.length}
-                </div>
-              </div>
-              <div className="sim-insight-cell">
-                <div className="sim-insight-cell__label">Available Tables</div>
-                <div className="sim-insight-cell__val" id="dash-available">
-                  {availableCount}
-                </div>
-              </div>
-              <div className="sim-insight-cell">
-                <div className="sim-insight-cell__label">Waiting Tables</div>
-                <div className="sim-insight-cell__val" id="dash-waiting">
-                  {waitingCount} ({totalAlerts} total)
-                </div>
-              </div>
-              <div className="sim-insight-cell">
-                <div className="sim-insight-cell__label">Cleaning Required</div>
-                <div className="sim-insight-cell__val" id="dash-cleaning">
-                  {cleaningCount}
-                </div>
-              </div>
-              <div className="sim-insight-cell">
-                <div className="sim-insight-cell__label">Response Times</div>
-                <div className="sim-insight-cell__val" id="dash-response">
-                  1m 42s (sim)
-                </div>
-              </div>
-              <div className="sim-insight-cell">
-                <div className="sim-insight-cell__label">Table Turnover</div>
-                <div className="sim-insight-cell__val" id="dash-turnover">
-                  {turnoverCount} turned
-                </div>
-              </div>
-            </div>
-
-            <div
-              className="sim-table-dock"
-              id="sim-table-dock"
-              hidden={!selectedTableId}
-              role="region"
-              aria-label="Selected table manual controls"
-            >
-              {selectedTableId && (
-                <>
-                  <span style={{ fontSize: "12px", fontWeight: 600, color: "#FFFFFF" }}>
-                    Manual Table Control &mdash; Table {selectedTableId}
+            <div className="sim-console-grid">
+              <div className="sim-floor-pane">
+                <div className="sim-cam-bar">
+                  <span className="sim-cam-bar__live">
+                    <i aria-hidden="true" />
+                    CAM-01 // OVERHEAD FLOOR PLAN (SIMULATED)
                   </span>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", alignItems: "center" }}>
+                  <span className="sim-cam-bar__hint">
+                    07 MONITORED ZONES &middot; CLICK ANY TABLE TO TEST
+                  </span>
+                </div>
+
+                <div className="sim-floor-wrap" id="sim-floor-wrap">
+                  <svg
+                    className="sim-dispatch-svg"
+                    viewBox="0 0 100 100"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    {Math.hypot(waiterPos.x - 16, waiterPos.y - 14) > 2 && (
+                      <>
+                        <line
+                          x1={16}
+                          y1={14}
+                          x2={waiterPos.x}
+                          y2={waiterPos.y}
+                          className="sim-dispatch-line sim-dispatch-line--waiter"
+                        />
+                        <circle
+                          cx={waiterPos.x}
+                          cy={waiterPos.y}
+                          r="1.5"
+                          className="sim-dispatch-node"
+                        />
+                      </>
+                    )}
+                    {Math.hypot(cleanerPos.x - 44, cleanerPos.y - 14) > 2 && (
+                      <>
+                        <line
+                          x1={44}
+                          y1={14}
+                          x2={cleanerPos.x}
+                          y2={cleanerPos.y}
+                          className="sim-dispatch-line sim-dispatch-line--cleaner"
+                        />
+                        <circle
+                          cx={cleanerPos.x}
+                          cy={cleanerPos.y}
+                          r="1.5"
+                          className="sim-dispatch-node"
+                        />
+                      </>
+                    )}
+                  </svg>
+
+                  <div className="sim-zone-marker sim-zone-marker--station">
+                    Waiter &amp; Cleaning Station
+                  </div>
+                  <div className="sim-zone-marker sim-zone-marker--kitchen">Kitchen Pass</div>
+                  <div className="sim-zone-marker sim-zone-marker--entrance">Dining Entrance</div>
+
+                  {tables.map((t) => {
+                    const statusLabel = getStatusLabel(t);
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        className={`sim-table-island${selectedTableId === t.id ? " is-selected" : ""}`}
+                        style={{ left: `${t.x}%`, top: `${t.y}%` }}
+                        data-sim-table={t.id}
+                        data-status={t.status}
+                        data-has-guests={String(t.hasGuests)}
+                        aria-label={`${t.label}: ${statusLabel}`}
+                        onClick={() => handleSelectTable(t.id)}
+                      >
+                        <span className="sim-table-cv" aria-hidden="true" />
+                        <span className="sim-chair sim-chair--top" aria-hidden="true" />
+                        <span className="sim-chair sim-chair--bottom" aria-hidden="true" />
+                        <span className="sim-chair sim-chair--left" aria-hidden="true" />
+                        <span className="sim-chair sim-chair--right" aria-hidden="true" />
+                        <span className="sim-guest sim-guest--1" aria-hidden="true" />
+                        <span className="sim-guest sim-guest--2" aria-hidden="true" />
+
+                        <div className="sim-table-surface">
+                          <strong style={{ fontSize: "12px" }}>T-{t.id}</strong>
+                          {(t.status === "occupied" || t.status === "awaiting_waiter") && (
+                            <span style={{ fontSize: "10px", color: "#FFFFFF", fontWeight: 600 }}>
+                              {String(t.minutes).padStart(2, "0")}:00
+                            </span>
+                          )}
+                        </div>
+                        <span className="sim-table-badge">{statusLabel}</span>
+                      </button>
+                    );
+                  })}
+
+                  <div
+                    className="sim-staff-avatar sim-staff-avatar--waiter"
+                    style={{ left: `${waiterPos.x}%`, top: `${waiterPos.y}%` }}
+                  >
+                    <span>WAITER</span>
+                  </div>
+
+                  <div
+                    className="sim-staff-avatar sim-staff-avatar--cleaner"
+                    style={{ left: `${cleanerPos.x}%`, top: `${cleanerPos.y}%` }}
+                  >
+                    <span>CLEANING</span>
+                  </div>
+
+                  <div
+                    className="sim-table-dock"
+                    id="sim-table-dock"
+                    hidden={!selectedTableId}
+                    role="region"
+                    aria-label="Selected table manual controls"
+                  >
+                    {selectedTableId && (
+                      <>
+                        <span className="sim-table-dock__title">
+                          Manual Override &mdash; Table {selectedTableId}
+                        </span>
+                        <div className="sim-table-dock__actions">
+                          <button
+                            type="button"
+                            className="btn btn--outline btn--sm"
+                            onClick={() => handleTableAction("arrive")}
+                          >
+                            Guests Arrive
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn--outline btn--sm"
+                            onClick={() => handleTableAction("delay")}
+                          >
+                            15m Wait Alert
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn--outline btn--sm"
+                            onClick={() => handleTableAction("attend")}
+                          >
+                            Assign Waiter
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn--outline btn--sm"
+                            onClick={() => handleTableAction("leave")}
+                          >
+                            Guests Leave
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn--crimson btn--sm"
+                            onClick={() => handleTableAction("clean")}
+                          >
+                            Mark Clean
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn--outline btn--sm"
+                            aria-label="Close manual table control"
+                            onClick={() => handleTableAction("close")}
+                          >
+                            &times;
+                          </button>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                </div>
+
+                <div className="sim-state-legend" aria-label="All six simulated table states">
+                  <span className="sim-legend-item">
+                    <i data-state="available" /> Available
+                  </span>
+                  <span className="sim-legend-item">
+                    <i data-state="occupied" /> Occupied
+                  </span>
+                  <span className="sim-legend-item">
+                    <i data-state="awaiting_waiter" /> Awaiting Waiter
+                  </span>
+                  <span className="sim-legend-item">
+                    <i data-state="attended" /> Attended
+                  </span>
+                  <span className="sim-legend-item">
+                    <i data-state="awaiting_cleaning" /> Awaiting Cleaning
+                  </span>
+                  <span className="sim-legend-item">
+                    <i data-state="ready" /> Ready
+                  </span>
+                </div>
+              </div>
+
+              <aside className="sim-sidebar" aria-label="Operational telemetry and alerts">
+                <div className="sim-stage-card">
+                  <div className="sim-stage-card__meta">
+                    <span>STAGE 0{stage} / 06</span>
+                    <span className={isPlaying ? "is-playing" : ""}>
+                      {isPlaying ? "AUTO-PLAY ACTIVE" : "INTERACTIVE"}
+                    </span>
+                  </div>
+                  <strong className="sim-stage-card__title" id="sim-hud-title">
+                    {stageMeta.title}
+                  </strong>
+                  <span className="sim-stage-card__desc" id="sim-hud-status">
+                    {statusBanner}
+                  </span>
+                  <div className="sim-stage-card__cta">
                     <button
                       type="button"
-                      className="btn btn--outline btn--sm"
-                      onClick={() => handleTableAction("arrive")}
+                      className="btn btn--crimson btn--sm"
+                      id="sim-primary-action"
+                      onClick={handleSkip}
                     >
-                      Guests Arrive
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn--outline btn--sm"
-                      onClick={() => handleTableAction("delay")}
-                    >
-                      15m Wait Alert
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn--outline btn--sm"
-                      onClick={() => handleTableAction("attend")}
-                    >
-                      Assign Waiter
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn--outline btn--sm"
-                      onClick={() => handleTableAction("leave")}
-                    >
-                      Guests Leave
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn--chrome btn--sm"
-                      onClick={() => handleTableAction("clean")}
-                    >
-                      Mark Clean
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn--outline btn--sm"
-                      aria-label="Close manual table control"
-                      onClick={() => handleTableAction("close")}
-                    >
-                      &times;
+                      {stageMeta.cta}
                     </button>
                   </div>
-                </>
-              )}
-            </div>
 
-            <div className="sim-floor-wrap" id="sim-floor-wrap">
-              <div className="sim-zone-marker sim-zone-marker--station">
-                Waiter &amp; Cleaning Station
-              </div>
-              <div className="sim-zone-marker sim-zone-marker--kitchen">Kitchen Pass</div>
-              <div className="sim-zone-marker sim-zone-marker--entrance">Dining Entrance</div>
-
-              {tables.map((t) => {
-                const statusLabel = getStatusLabel(t);
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    className={`sim-table-island${selectedTableId === t.id ? " is-selected" : ""}`}
-                    style={{ left: `${t.x}%`, top: `${t.y}%` }}
-                    data-sim-table={t.id}
-                    data-status={t.status}
-                    data-has-guests={String(t.hasGuests)}
-                    aria-label={`${t.label}: ${statusLabel}`}
-                    onClick={() => handleSelectTable(t.id)}
+                  <div
+                    className={`sim-inline-alert${toast.visible ? " is-visible" : ""}`}
+                    role="status"
+                    aria-live="polite"
                   >
-                    <span className="sim-chair sim-chair--top" aria-hidden="true" />
-                    <span className="sim-chair sim-chair--bottom" aria-hidden="true" />
-                    <span className="sim-chair sim-chair--left" aria-hidden="true" />
-                    <span className="sim-chair sim-chair--right" aria-hidden="true" />
-                    <span className="sim-guest sim-guest--1" aria-hidden="true" />
-                    <span className="sim-guest sim-guest--2" aria-hidden="true" />
-
-                    <div className="sim-table-surface">
-                      <strong style={{ fontSize: "12px" }}>T-{t.id}</strong>
-                      {(t.status === "occupied" || t.status === "awaiting_waiter") && (
-                        <span style={{ fontSize: "10px", color: "#FFFFFF", fontWeight: 600 }}>
-                          {String(t.minutes).padStart(2, "0")}:00
-                        </span>
-                      )}
-                    </div>
-                    <span className="sim-table-badge">{statusLabel}</span>
-                  </button>
-                );
-              })}
-
-              <div
-                className="sim-staff-avatar sim-staff-avatar--waiter"
-                style={{ left: `${waiterPos.x}%`, top: `${waiterPos.y}%` }}
-              >
-                <span>WAITER</span>
-              </div>
-
-              <div
-                className="sim-staff-avatar sim-staff-avatar--cleaner"
-                style={{ left: `${cleanerPos.x}%`, top: `${cleanerPos.y}%` }}
-              >
-                <span>CLEANING</span>
-              </div>
-
-              <div
-                className={`sim-manager-toast${toast.visible ? " is-visible" : ""}`}
-                role="status"
-                aria-live="polite"
-              >
-                <div
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "10px",
-                    fontWeight: 600,
-                    color: "#FFFFFF",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.08em",
-                  }}
-                >
-                  Simulated Notification
+                    <span className="sim-inline-alert__kicker">
+                      {toast.visible ? "Simulated Escalation Alert" : "Notification Bus Nominal"}
+                    </span>
+                    <strong className="sim-inline-alert__title">
+                      {toast.visible ? toast.title : "Monitoring all 07 floor zones"}
+                    </strong>
+                    <span className="sim-inline-alert__sub">
+                      {toast.visible
+                        ? toast.subtitle
+                        : "15-minute threshold and clearing triggers armed."}
+                    </span>
+                  </div>
                 </div>
-                <strong style={{ display: "block", fontSize: "13px", marginTop: "3px" }}>
-                  {toast.title}
-                </strong>
-                <span style={{ fontSize: "12px", color: "rgba(255, 255, 255, 0.72)" }}>
-                  {toast.subtitle}
-                </span>
-              </div>
-            </div>
 
-            <div className="sim-state-legend" aria-label="All six simulated table states">
-              <span className="sim-legend-item">
-                <i data-state="available" /> Available
-              </span>
-              <span className="sim-legend-item">
-                <i data-state="occupied" /> Occupied
-              </span>
-              <span className="sim-legend-item">
-                <i data-state="awaiting_waiter" /> Awaiting Waiter
-              </span>
-              <span className="sim-legend-item">
-                <i data-state="attended" /> Attended
-              </span>
-              <span className="sim-legend-item">
-                <i data-state="awaiting_cleaning" /> Awaiting Cleaning
-              </span>
-              <span className="sim-legend-item">
-                <i data-state="ready" /> Ready
-              </span>
+                <div className="sim-insights-strip" aria-label="Simulated operational metrics">
+                  <div className="sim-insight-cell">
+                    <div className="sim-insight-cell__label">Occupied</div>
+                    <div className="sim-insight-cell__val" id="dash-occupied">
+                      {occupiedCount} / {tables.length}
+                    </div>
+                  </div>
+                  <div className="sim-insight-cell">
+                    <div className="sim-insight-cell__label">Available</div>
+                    <div className="sim-insight-cell__val" id="dash-available">
+                      {availableCount}
+                    </div>
+                  </div>
+                  <div className={`sim-insight-cell${waitingCount > 0 ? " is-alert" : ""}`}>
+                    <div className="sim-insight-cell__label">Waiting</div>
+                    <div className="sim-insight-cell__val" id="dash-waiting">
+                      {waitingCount} ({totalAlerts} total)
+                    </div>
+                  </div>
+                  <div className="sim-insight-cell">
+                    <div className="sim-insight-cell__label">Cleaning</div>
+                    <div className="sim-insight-cell__val" id="dash-cleaning">
+                      {cleaningCount}
+                    </div>
+                  </div>
+                  <div className="sim-insight-cell">
+                    <div className="sim-insight-cell__label">Response</div>
+                    <div className="sim-insight-cell__val" id="dash-response">
+                      1m 42s (sim)
+                    </div>
+                  </div>
+                  <div className="sim-insight-cell">
+                    <div className="sim-insight-cell__label">Turnover</div>
+                    <div className="sim-insight-cell__val" id="dash-turnover">
+                      {turnoverCount} turned
+                    </div>
+                  </div>
+                </div>
+
+                <div className="sim-event-section">
+                  <div className="sim-event-header">
+                    <span>AI Event Feed</span>
+                    <span>{activeTelemetryMax} / {TELEMETRY_12_STEPS.length}</span>
+                  </div>
+                  <div
+                    className="sim-telemetry-trail"
+                    id="sim-telemetry-trail"
+                    aria-label="12-step simulated computer vision event sequence"
+                  >
+                    {TELEMETRY_12_STEPS.map((lbl, idx) => {
+                      const isReached = idx < activeTelemetryMax;
+                      const isLatest = idx === activeTelemetryMax - 1;
+                      return (
+                        <span
+                          key={lbl}
+                          className={`sim-telemetry-chip${isReached ? " is-active" : ""}${
+                            isLatest ? " is-current" : ""
+                          }`}
+                        >
+                          <i aria-hidden="true" />
+                          <span>{lbl}</span>
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+              </aside>
             </div>
           </div>
 
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "space-between",
-              gap: "1rem",
-              marginTop: "1.5rem",
-              fontSize: "12px",
-              color: "var(--text-muted)",
-            }}
-          >
+          <div className="sim-footnote">
             <span>
-              Simulated demonstration only — accelerated simulated clock for concept walkthrough.
-              Zero facial recognition or identity tracking.
+              Simulated demonstration only &mdash; accelerated clock for concept walkthrough. Zero
+              facial recognition or identity tracking.
             </span>
-            <span>Click any table (T-01 to T-07) to trigger manual events directly.</span>
+            <span>Click any table (T-01 to T-07) to trigger manual states directly.</span>
           </div>
         </div>
       </section>

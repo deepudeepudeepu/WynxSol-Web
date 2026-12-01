@@ -196,7 +196,7 @@ export function ContactScene() {
               <button
                 ref={bookBtnRef}
                 type="button"
-                className="btn btn--chrome"
+                className="btn btn--crimson"
                 id="contact-book-meeting-btn"
                 onClick={() => openMeetingModal()}
               >

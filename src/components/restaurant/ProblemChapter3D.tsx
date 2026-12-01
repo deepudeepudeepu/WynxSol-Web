@@ -558,7 +558,7 @@ export function ProblemChapter3D() {
               </div>
             </div>
 
-            <SmartLink to="#chapter-simulation" className="btn btn--chrome btn--sm">
+            <SmartLink to="#chapter-simulation" className="btn btn--crimson btn--sm">
               Enter Interactive Simulation &darr;
             </SmartLink>
           </div>

@@ -92,8 +92,8 @@ h4,
   content: "";
   width: 16px;
   height: 1px;
-  background: var(--chrome-mid);
-  opacity: 0.72;
+  background: var(--crimson-bright);
+  opacity: 0.92;
 }
 
 .lead-copy {
@@ -128,7 +128,7 @@ svg {
 }
 
 :focus-visible {
-  outline: 1.5px solid var(--text-primary);
+  outline: 1.5px solid var(--crimson-bright);
   outline-offset: 3px;
 }
 
@@ -372,14 +372,14 @@ html[data-surface-mode="light"] .wynx-hud-pill {
 .wynx-cursor-ring.is-hovering {
   width: 44px;
   height: 44px;
-  border-color: rgba(255, 255, 255, 0.85);
-  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--crimson-bright);
+  background: rgba(113, 0, 20, 0.08);
   opacity: 1;
 }
 
 html[data-surface-mode="light"] .wynx-cursor-ring.is-hovering {
-  border-color: rgba(9, 9, 11, 0.72);
-  background: rgba(9, 9, 11, 0.04);
+  border-color: var(--crimson);
+  background: rgba(113, 0, 20, 0.06);
 }
 
 @media (pointer: coarse), (hover: none), (max-width: 900px), (prefers-reduced-motion: reduce) {

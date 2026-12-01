@@ -69,6 +69,33 @@ html[data-surface-mode="light"] .btn--accent:hover {
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
 }
 
+.btn--crimson {
+  background: var(--crimson);
+  border-color: var(--crimson-border);
+  color: var(--crimson-ink);
+  box-shadow: 0 8px 24px rgba(113, 0, 20, 0.28);
+}
+
+.btn--crimson:hover {
+  background: var(--crimson-hover);
+  border-color: var(--crimson-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(113, 0, 20, 0.42);
+}
+
+html[data-surface-mode="light"] .btn--crimson {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(113, 0, 20, 0.2);
+}
+
+html[data-surface-mode="light"] .btn--crimson:hover {
+  background: var(--crimson-hover);
+  border-color: var(--crimson-hover);
+  box-shadow: 0 12px 26px rgba(113, 0, 20, 0.3);
+}
+
 .btn--outline,
 .btn--dark-outline,
 .btn--light-outline {
@@ -211,6 +238,10 @@ html[data-surface-mode="light"] .wynx-brand__img {
   opacity: 1;
 }
 
+.wynx-nav__link.is-active::after {
+  background: var(--crimson-bright);
+}
+
 .wynx-nav__link:hover,
 .wynx-nav__link.is-active {
   color: var(--text-primary);
@@ -265,9 +296,9 @@ html[data-surface-mode="light"] .wynx-brand__img {
   position: absolute;
   top: 0;
   left: 0;
-  height: 1.5px;
+  height: 2px;
   width: 0%;
-  background: linear-gradient(90deg, var(--chrome-mid), var(--text-primary));
+  background: linear-gradient(90deg, var(--crimson), var(--crimson-bright));
   transition: width 0.08s linear;
 }
 
@@ -382,6 +413,9 @@ html[data-surface-mode="light"] .wynx-brand__img {
   max-width: 500px;
   padding: clamp(1.5rem, 3vw, 2.2rem);
   border-radius: var(--radius-sm);
+  --crimson-bright: #B81D36;
+  --crimson-border: rgba(184, 29, 54, 0.56);
+  --crimson-soft: rgba(113, 0, 20, 0.24);
   background: #0B0B0D;
   color: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -440,14 +474,14 @@ html[data-surface-mode="light"] .wynx-brand__img {
 }
 
 .meeting-pill:hover {
-  border-color: #FFFFFF;
+  border-color: var(--crimson-border);
   color: #FFFFFF;
 }
 
 .meeting-pill.is-selected {
-  background: #FFFFFF;
-  color: #050506;
-  border-color: #FFFFFF;
+  background: var(--crimson);
+  color: #FFFFFF;
+  border-color: var(--crimson-bright);
   font-weight: 600;
 }
 
@@ -500,9 +534,9 @@ html[data-surface-mode="light"] .wynx-brand__img {
 }
 
 .meeting-date-btn.is-selected {
-  background: #FFFFFF;
-  color: #050506;
-  border-color: #FFFFFF;
+  background: var(--crimson);
+  color: #FFFFFF;
+  border-color: var(--crimson-bright);
 }
 
 .meeting-date-btn__wk {
@@ -548,13 +582,13 @@ html[data-surface-mode="light"] .wynx-brand__img {
 }
 
 .meeting-slot-btn:hover {
-  border-color: #FFFFFF;
+  border-color: var(--crimson-border);
   color: #FFFFFF;
 }
 
 .meeting-slot-btn.is-selected {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: #FFFFFF;
+  background: var(--crimson-soft);
+  border-color: var(--crimson-bright);
   color: #FFFFFF;
   font-weight: 600;
 }
@@ -592,7 +626,7 @@ html[data-surface-mode="light"] .wynx-brand__img {
 
 .meeting-input:focus {
   outline: none;
-  border-color: #FFFFFF;
+  border-color: var(--crimson-bright);
 }
 
 .meeting-error {

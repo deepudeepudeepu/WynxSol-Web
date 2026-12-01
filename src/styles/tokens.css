@@ -46,6 +46,12 @@
     rgba(255, 255, 255, 0.36) 100%
   );
   --accent-ink: #050506;
+  --crimson: #710014;
+  --crimson-hover: #8E0820;
+  --crimson-bright: #B81D36;
+  --crimson-soft: rgba(113, 0, 20, 0.24);
+  --crimson-border: rgba(184, 29, 54, 0.56);
+  --crimson-ink: #FFFFFF;
 
   /* Surface-Responsive Compatibility Aliases */
   --bg-black: var(--surface-pitch);
@@ -130,4 +136,10 @@ html[data-surface-mode="light"] {
     rgba(9, 9, 11, 0.42) 100%
   );
   --accent-ink: #FFFFFF;
+  --crimson: #710014;
+  --crimson-hover: #580010;
+  --crimson-bright: #710014;
+  --crimson-soft: rgba(113, 0, 20, 0.1);
+  --crimson-border: rgba(113, 0, 20, 0.34);
+  --crimson-ink: #FFFFFF;
 }

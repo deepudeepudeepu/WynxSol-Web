@@ -45,7 +45,7 @@ export function RestaurantCtaSection() {
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem", marginTop: "2rem" }}>
             <button
               type="button"
-              className="btn btn--chrome"
+              className="btn btn--crimson"
               id="rest-book-meeting-btn"
               onClick={() => openMeetingModal("Restaurant Intelligence Demo")}
             >

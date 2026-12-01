@@ -142,7 +142,7 @@ export function WorkScene() {
                 Computer vision concept turning authorised dining camera feeds into live table status,
                 15-minute waiter alerts and cleaning coordination.
               </p>
-              <SmartLink to="/restaurant-ai" className="btn btn--chrome btn--sm">
+              <SmartLink to="/restaurant-ai" className="btn btn--crimson btn--sm">
                 Enter Interactive Simulation &rarr;
               </SmartLink>
             </div>

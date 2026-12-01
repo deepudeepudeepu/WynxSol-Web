@@ -215,7 +215,7 @@ export function AppLayout() {
             <button
               ref={navWaRef}
               type="button"
-              className="btn btn--chrome btn--sm wynx-nav__cta-desktop"
+              className="btn btn--crimson btn--sm wynx-nav__cta-desktop"
               onClick={() => openWhatsApp()}
             >
               WhatsApp
@@ -361,7 +361,7 @@ export function AppLayout() {
         <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
           <button
             type="button"
-            className="btn btn--chrome"
+            className="btn btn--crimson"
             id="drawer-book-meeting-btn"
             tabIndex={drawerOpen ? 0 : -1}
             onClick={() => {

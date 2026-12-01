@@ -344,7 +344,7 @@ export function CapabilitiesScene() {
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem", marginTop: "1.75rem" }}>
               <button
                 type="button"
-                className="btn btn--chrome btn--sm"
+                className="btn btn--crimson btn--sm"
                 id="cap-run-demo"
                 onClick={() => setDemoExecuted(true)}
               >
@@ -429,7 +429,7 @@ export function CapabilitiesScene() {
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "1.25rem" }}>
                     <button
                       type="button"
-                      className="btn btn--chrome btn--sm"
+                      className="btn btn--crimson btn--sm"
                       id="cap-spatial-run-demo"
                       onClick={() => setDemoExecuted(true)}
                     >

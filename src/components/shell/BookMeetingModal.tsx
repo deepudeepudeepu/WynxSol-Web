@@ -381,7 +381,7 @@ export function BookMeetingModal({
               </span>
               <button
                 type="submit"
-                className="btn btn--chrome btn--sm"
+                className="btn btn--crimson btn--sm"
                 id="meeting-confirm-btn"
                 disabled={isSubmitting}
               >
@@ -462,7 +462,7 @@ export function BookMeetingModal({
                 href={buildGoogleCalendarUrl(confirmedBooking, WYNXSOL_CONFIG.contactEmail)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn--accent btn--sm"
+                className="btn btn--crimson btn--sm"
                 id="meeting-gcal-btn"
               >
                 Add to Google Calendar
