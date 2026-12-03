@@ -91,7 +91,11 @@ export function FoundersScene() {
           </div>
         </div>
 
-        <div className="founders-gallery">
+        <div
+          className={`founders-gallery${
+            WYNXSOL_CONFIG.founders.length === 2 ? " founders-gallery--two" : ""
+          }`}
+        >
           {WYNXSOL_CONFIG.founders.map((founder) => {
             const imgFailed = Boolean(failedImages[founder.id]);
             const photoVars = {

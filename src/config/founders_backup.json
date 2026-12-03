@@ -1,0 +1,26 @@
+{
+  "note": "Temporary backup of original WynxSol co-founders. To revert, replace Taha Yasin Shah in WYNXSOL_CONFIG.founders inside src/config/wynxsol.ts with these two entries; original portrait JPGs remain in public/assets/founders/.",
+  "archived_at": "2026-12-04",
+  "removed_founders": [
+    {
+      "id": "muhammad-measam-raza",
+      "index": "02",
+      "name": "Muhammad Measam Raza",
+      "role": "CTO & Co-Founder",
+      "initials": "MR",
+      "photoPath": "/assets/founders/muhammad-measam-raza.jpg",
+      "photoPosition": "50% 18%",
+      "photoScale": 1.02
+    },
+    {
+      "id": "abdul-mutlib-ali",
+      "index": "03",
+      "name": "Abdul Mutlib Ali",
+      "role": "Co-Founder",
+      "initials": "AM",
+      "photoPath": "/assets/founders/abdul-mutlib-ali.jpg",
+      "photoPosition": "50% 14%",
+      "photoScale": 1.0
+    }
+  ]
+}
