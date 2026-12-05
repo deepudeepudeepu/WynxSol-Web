@@ -1,6 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const DEFAULT_SITE_URL = "https://wynxsol.pages.dev";
@@ -73,15 +73,13 @@ function cloudflareSiteUrlPlugin(siteUrl: string): Plugin {
             /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/,
             `<meta name="twitter:description" content="${restDesc}" />`
           )
-          .replace(/<body[^>]*data-page="company"[^>]*>/, `<body data-page="restaurant">`)
+          .replace(/<body[^>]*data-page="company"[^>]*>/, `<body data-page="restaurant-ai">`)
           .replace(
             '<div id="root"></div>',
             `<div id="root"><main style="background:#000;color:#fff;font-family:sans-serif;padding:48px 24px"><h1>Restaurant Intelligence — Computer Vision Floor Operations</h1><p>${restDesc}</p></main></div>`
           );
 
-        const restDir = resolve(outDir, "restaurant-ai");
-        mkdirSync(restDir, { recursive: true });
-        writeFileSync(resolve(restDir, "index.html"), restHtml, "utf8");
+        writeFileSync(resolve(outDir, "restaurant-ai.html"), restHtml, "utf8");
       }
     },
   };

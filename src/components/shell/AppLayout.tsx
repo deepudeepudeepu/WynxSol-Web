@@ -20,9 +20,14 @@ export function AppLayout() {
   const activePage = isRestaurantPage ? "restaurant-ai" : "company";
 
   const [showInitialLoader, setShowInitialLoader] = useState<boolean>(() => {
-    if (typeof window === "undefined") return true;
+    if (typeof window === "undefined") return false;
     const params = new URLSearchParams(window.location.search);
     if (params.has("loaderT")) return true;
+    if (window.location.pathname.startsWith("/restaurant-ai")) return false;
+    const ua = navigator.userAgent || "";
+    if (/bot|googlebot|google-inspectiontool|crawler|spider|bingbot|lighthouse/i.test(ua)) {
+      return false;
+    }
     return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   });
 

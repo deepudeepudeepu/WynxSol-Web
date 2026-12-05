@@ -7,14 +7,14 @@ import { RestaurantCtaSection } from "../components/restaurant/RestaurantCtaSect
 
 export function RestaurantAiPage() {
   useEffect(() => {
-    document.title = "Restaurant Intelligence — Problem, Simulation & 3D Architecture | WynxSol";
+    document.title = "Restaurant Intelligence — Computer Vision Floor Operations | Wynx Solutions";
     document.body.dataset.page = "restaurant-ai";
 
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute(
         "content",
-        "WynxSol Restaurant Intelligence: explore dining-room operational blind spots in 3D, interact with the 7-table computer vision floor simulation, and inspect the 5-layer exploded architecture."
+        "Interactive computer vision concept for restaurant dining floor visibility: real-time table occupancy, 15-minute waiter alerts, and cleaning coordination with zero facial recognition."
       );
     }
 
