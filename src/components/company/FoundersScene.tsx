@@ -71,7 +71,7 @@ export function FoundersScene() {
       ref={sectionRef}
       className="founders-scene"
       id="scene-founders"
-      data-scene-index="07 | 08"
+      data-scene-index="07 | 09"
       aria-labelledby="founders-heading"
     >
       <div className="container">
@@ -109,7 +109,9 @@ export function FoundersScene() {
                   {!imgFailed ? (
                     <img
                       src={founder.photoPath}
-                      alt={`${founder.name}, ${founder.role} at Wynx Solutions`}
+                      alt={`${founder.name}, ${founder.role} at WynxSol`}
+                      width={founder.photoWidth}
+                      height={founder.photoHeight}
                       className="founder-portrait-img"
                       style={photoVars}
                       loading="lazy"

@@ -43,10 +43,13 @@ function normalizeRoutePath(path: string): string {
 function getCurtainLabel(to: string, customLabel?: string): string {
   if (customLabel) return customLabel;
   if (to.includes("restaurant-ai")) return "ENTERING RESTAURANT INTELLIGENCE";
+  if (to.startsWith("/services/")) return "LOADING SERVICE ARCHITECTURE";
+  if (to === "/services") return "ENTERING WYNXSOL SERVICES";
+  if (to === "/about") return "ENTERING ABOUT WYNXSOL";
   if (to.includes("#contact")) return "NAVIGATING TO CONTACT";
   if (to.includes("#scene-capabilities")) return "NAVIGATING TO CAPABILITIES";
   if (to.includes("#scene-process")) return "NAVIGATING TO PROCESS";
-  return "RETURNING TO WYNX SOLUTIONS";
+  return "RETURNING TO WYNXSOL";
 }
 
 export function NavigationProvider({ children }: { children: ReactNode }) {

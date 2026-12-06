@@ -36,7 +36,7 @@ export function ProcessScene() {
       ref={sectionRef}
       className="process-scene"
       id="scene-process"
-      data-scene-index="06 | 08"
+      data-scene-index="06 | 09"
       aria-labelledby="process-heading"
     >
       <div className="container">

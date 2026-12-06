@@ -6,6 +6,7 @@ import { CAPABILITIES, type CapabilityItem } from "../../data/company";
 import { useNavigation } from "../../context/NavigationContext";
 import { useWhatsApp } from "../../context/WhatsAppContext";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { SmartLink } from "../shell/SmartLink";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -220,7 +221,7 @@ export function CapabilitiesScene() {
       ref={sectionRef}
       className="capabilities-scene"
       id="scene-capabilities"
-      data-scene-index="04 | 08"
+      data-scene-index="04 | 09"
       aria-labelledby="cap-heading"
     >
       <div className="container">
@@ -365,6 +366,9 @@ export function CapabilitiesScene() {
               >
                 Discuss on WhatsApp
               </button>
+              <SmartLink to={activeCap.servicePath} className="btn btn--outline btn--sm">
+                Full Service Details &rarr;
+              </SmartLink>
             </div>
           </div>
         </div>
@@ -385,7 +389,7 @@ export function CapabilitiesScene() {
             <div className="cap-spatial-panel">
               <div className="cap-spatial-header">
                 <span className="eyebrow-editorial" style={{ margin: 0 }}>
-                  WYNX SOLUTIONS // CAPABILITY ENVIRONMENT // {activeCap.index}
+                  WYNXSOL // CAPABILITY ENVIRONMENT // {activeCap.index}
                 </span>
                 <button
                   type="button"
@@ -442,6 +446,13 @@ export function CapabilitiesScene() {
                     >
                       Discuss on WhatsApp
                     </button>
+                    <SmartLink
+                      to={activeCap.servicePath}
+                      className="btn btn--outline btn--sm"
+                      onClick={closeSpatial}
+                    >
+                      Full Service Details &rarr;
+                    </SmartLink>
                   </div>
                 </div>
                 <div>

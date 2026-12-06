@@ -365,7 +365,7 @@ export function FloorSimulationChapter() {
                 type="button"
                 className="btn btn--crimson btn--sm"
                 onClick={() =>
-                  openWhatsApp("Hi Wynx Solutions, I'd like to discuss the Restaurant Intelligence solution.")
+                  openWhatsApp("Hi WynxSol, I'd like to discuss the Restaurant Intelligence solution.")
                 }
               >
                 Discuss This Solution

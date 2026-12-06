@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "re
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { WYNXSOL_CONFIG } from "../../config/wynxsol";
+import { SERVICES } from "../../data/services";
 import { useMeeting } from "../../context/MeetingContext";
 import { useNavigation } from "../../context/NavigationContext";
 import { useWhatsApp } from "../../context/WhatsAppContext";
@@ -120,11 +121,11 @@ export function ContactScene() {
       return;
     }
 
-    const briefText = `Hi Wynx Solutions, I'd like to discuss a project.\nName: ${trimmedName}\nEmail: ${trimmedEmail}\nCompany: ${trimmedCompany}\nDetails: ${trimmedDesc}`;
+    const briefText = `Hi WynxSol, I'd like to discuss a project.\nName: ${trimmedName}\nEmail: ${trimmedEmail}\nCompany: ${trimmedCompany}\nDetails: ${trimmedDesc}`;
 
     setIsSubmitting(true);
     const result = await sendAutomaticEmail({
-      subject: `[Wynx Solutions Inquiry] ${trimmedCompany} — ${trimmedName}`,
+      subject: `[WynxSol Inquiry] ${trimmedCompany} — ${trimmedName}`,
       fromName: trimmedName,
       replyTo: trimmedEmail,
       fields: {
@@ -146,13 +147,13 @@ export function ContactScene() {
       ref={sectionRef}
       className="contact-scene"
       id="contact"
-      data-scene-index="08 | 08"
+      data-scene-index="09 | 09"
       aria-labelledby="contact-heading"
     >
       <span id="scene-contact" style={{ position: "absolute", top: 0, left: 0 }} aria-hidden="true" />
 
       <div className="container contact-scene__inner">
-        <span className="eyebrow-editorial">08 // Contact</span>
+        <span className="eyebrow-editorial">09 // Contact</span>
         <h2 className="contact-headline" id="contact-heading">
           <span className="line-mask">
             <span className="contact-reveal-line">LET&apos;S BUILD</span>
@@ -323,7 +324,7 @@ export function ContactScene() {
                 </button>
                 <a
                   href={`mailto:${WYNXSOL_CONFIG.contactEmail}?subject=${encodeURIComponent(
-                    `Wynx Solutions Project Brief — ${company.trim()}`
+                    `WynxSol Project Brief — ${company.trim()}`
                   )}&body=${encodeURIComponent(latestBrief)}`}
                   className="btn btn--outline btn--sm"
                   id="btn-send-brief-email"
@@ -340,13 +341,14 @@ export function ContactScene() {
         <div className="container">
           <div className="footer-brand-lockup" aria-hidden="true">
             <img src={WYNXSOL_CONFIG.logoAssetPath} alt="" className="footer-logo-mark" />
-            <div className="footer-wordmark">WYNX SOLUTIONS</div>
+            <div className="footer-wordmark">WYNXSOL</div>
           </div>
 
           <div className="footer-meta-bar">
             <div className="footer-nav-links">
-              <SmartLink to="/#company">Company</SmartLink>
-              <SmartLink to="/#scene-capabilities">Capabilities</SmartLink>
+              <SmartLink to="/">Home</SmartLink>
+              <SmartLink to="/services">Services</SmartLink>
+              <SmartLink to="/about">About</SmartLink>
               <SmartLink to="/#scene-process">Process</SmartLink>
               <SmartLink to="/restaurant-ai">Restaurant Intelligence &rarr;</SmartLink>
             </div>
@@ -370,9 +372,18 @@ export function ContactScene() {
             </div>
           </div>
 
+          <div className="footer-services-row" aria-label="Service Pages">
+            <span className="footer-services-row__label">Services:</span>
+            {SERVICES.map((svc) => (
+              <SmartLink key={svc.slug} to={svc.path}>
+                {svc.shortTitle}
+              </SmartLink>
+            ))}
+          </div>
+
           <div className="footer-legal">
-            <span>&copy; 2026 Wynx Solutions. Intelligence, Engineered.</span>
-            <span>Pakistan &amp; International Delivery</span>
+            <span>&copy; 2026 WynxSol. {WYNXSOL_CONFIG.slogan}</span>
+            <span>{WYNXSOL_CONFIG.location} &middot; Serving Pakistan, US, UK &amp; UAE</span>
           </div>
         </div>
       </footer>

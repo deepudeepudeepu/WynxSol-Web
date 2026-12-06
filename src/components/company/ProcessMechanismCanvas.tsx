@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { PROCESS_STAGES } from "../../data/company";
+import { useNearViewport } from "../../hooks/useNearViewport";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { createStudioChromeEnv } from "../../utils/threeStudioEnv";
 
@@ -18,6 +19,8 @@ const PLATE_SPECS = [
 
 export function ProcessMechanismCanvas({ activeStage }: ProcessMechanismCanvasProps) {
   const reducedMotion = useReducedMotion();
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const isNearViewport = useNearViewport(wrapRef, "500px 0px");
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const stageStateRef = useRef({
@@ -47,6 +50,7 @@ export function ProcessMechanismCanvas({ activeStage }: ProcessMechanismCanvasPr
   }, [activeStage, reducedMotion]);
 
   useEffect(() => {
+    if (!isNearViewport) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -211,13 +215,13 @@ export function ProcessMechanismCanvas({ activeStage }: ProcessMechanismCanvasPr
       disposables.forEach((d) => d.dispose());
       activeRenderer.dispose();
     };
-  }, [reducedMotion]);
+  }, [isNearViewport, reducedMotion]);
 
   const currentStage = PROCESS_STAGES[activeStage] || PROCESS_STAGES[0];
   const assemblyPct = String(Math.round((activeStage / 4) * 100)).padStart(2, "0");
 
   return (
-    <div className="process-canvas-wrap">
+    <div ref={wrapRef} className="process-canvas-wrap">
       <canvas
         ref={canvasRef}
         className="process-mechanism-canvas"

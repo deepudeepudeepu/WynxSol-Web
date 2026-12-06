@@ -10,6 +10,7 @@ export interface CapabilityItem {
   id: string;
   index: string;
   title: string;
+  servicePath: string;
   links: string[];
   summary: string;
   demoAction: string;
@@ -55,6 +56,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     id: "ai-systems",
     index: "01",
     title: "AI Systems",
+    servicePath: "/services/ai-development",
     links: ["intelligent-automation", "computer-vision", "agentic-workflows"],
     summary:
       "Custom AI models, assistants and decision intelligence engineered directly into your operational environment.",
@@ -67,6 +69,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     id: "intelligent-automation",
     index: "02",
     title: "Intelligent Automation",
+    servicePath: "/services/ai-automation",
     links: ["ai-systems", "agentic-workflows", "system-integrations"],
     summary:
       "Self-sustaining pipelines that replace repetitive human handoffs, spreadsheets and delayed status updates.",
@@ -79,6 +82,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     id: "custom-software",
     index: "03",
     title: "Custom Software",
+    servicePath: "/services/custom-software",
     links: ["system-integrations", "ai-systems", "computer-vision"],
     summary:
       "Durable SaaS platforms, operator consoles and enterprise web applications designed for speed and clarity.",
@@ -91,6 +95,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     id: "computer-vision",
     index: "04",
     title: "Computer Vision",
+    servicePath: "/services/computer-vision",
     links: ["ai-systems", "agentic-workflows", "custom-software"],
     summary:
       "Privacy-conscious visual analysis of authorised camera feeds to monitor table states and floor operations.",
@@ -103,6 +108,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     id: "agentic-workflows",
     index: "05",
     title: "Agentic Workflows",
+    servicePath: "/services/agentic-workflows",
     links: ["ai-systems", "intelligent-automation", "system-integrations"],
     summary:
       "Autonomous AI agents capable of planning multi-step actions, invoking APIs and verifying operational completion.",
@@ -115,6 +121,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     id: "system-integrations",
     index: "06",
     title: "System Integrations",
+    servicePath: "/services/system-integrations",
     links: ["custom-software", "intelligent-automation", "agentic-workflows"],
     summary:
       "Resilient APIs and data pipelines connecting POS systems, CRMs, ERPs and WhatsApp notifications seamlessly.",

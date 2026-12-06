@@ -61,7 +61,7 @@ export function PhilosophyScene() {
       ref={sectionRef}
       className="philosophy-scene"
       id="scene-philosophy"
-      data-scene-index="03 | 08"
+      data-scene-index="03 | 09"
       aria-labelledby="phil-heading"
     >
       <div className="container">

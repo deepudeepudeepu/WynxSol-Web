@@ -56,7 +56,7 @@ export function RestaurantCtaSection() {
               className="btn btn--outline"
               onClick={() =>
                 openWhatsApp(
-                  "Hi Wynx Solutions, I'd like to discuss piloting Restaurant Intelligence for my restaurant."
+                  "Hi WynxSol, I'd like to discuss piloting Restaurant Intelligence for my restaurant."
                 )
               }
             >
@@ -76,8 +76,9 @@ export function RestaurantCtaSection() {
         <div className="container">
           <div className="footer-meta-bar" style={{ borderTop: "none", paddingTop: 0 }}>
             <div className="footer-nav-links">
-              <SmartLink to="/#company">Company</SmartLink>
-              <SmartLink to="/#scene-capabilities">Capabilities</SmartLink>
+              <SmartLink to="/">Home</SmartLink>
+              <SmartLink to="/services">Services</SmartLink>
+              <SmartLink to="/about">About</SmartLink>
               <SmartLink to="/#contact">Contact</SmartLink>
             </div>
             <div className="footer-meta-right">
@@ -95,7 +96,7 @@ export function RestaurantCtaSection() {
             </div>
           </div>
           <div className="footer-legal">
-            <span>&copy; 2026 Wynx Solutions. Restaurant Intelligence Study.</span>
+            <span>&copy; 2026 WynxSol. Restaurant Intelligence Study.</span>
             <span>Zero Facial Recognition &middot; Privacy-Conscious Computer Vision</span>
           </div>
         </div>

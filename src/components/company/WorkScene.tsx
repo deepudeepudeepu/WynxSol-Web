@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useWhatsApp } from "../../context/WhatsAppContext";
+import { useNearViewport } from "../../hooks/useNearViewport";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { SmartLink } from "../shell/SmartLink";
 import { LiquidChromeCanvas } from "./LiquidChromeCanvas";
@@ -12,6 +13,7 @@ export function WorkScene() {
   const reducedMotion = useReducedMotion();
   const { openWhatsApp } = useWhatsApp();
   const sectionRef = useRef<HTMLElement | null>(null);
+  const isNearViewport = useNearViewport(sectionRef, "500px 0px");
   const leftLineRef = useRef<HTMLSpanElement | null>(null);
   const rightLineRef = useRef<HTMLSpanElement | null>(null);
 
@@ -86,12 +88,14 @@ export function WorkScene() {
       ref={sectionRef}
       className="work-scene"
       id="scene-work"
-      data-scene-index="05 | 08"
+      data-scene-index="05 | 09"
       aria-labelledby="work-heading"
     >
       <div className="container">
         <div className="work-create-hero">
-          <LiquidChromeCanvas triggerRef={sectionRef} reducedMotion={reducedMotion} />
+          {isNearViewport && (
+            <LiquidChromeCanvas triggerRef={sectionRef} reducedMotion={reducedMotion} />
+          )}
 
           <div className="work-create-overlay">
             <div className="work-create-top">
@@ -111,7 +115,7 @@ export function WorkScene() {
 
             <div className="work-create-bottom">
               <p className="body-copy" style={{ fontSize: "13px", maxWidth: "40ch" }}>
-                Clearly labelled conceptual engineering demonstrations built by Wynx Solutions—zero
+                Clearly labelled conceptual engineering demonstrations built by WynxSol—zero
                 fabricated client metrics or fake deployments.
               </p>
               <span className="work-chrome-telemetry">

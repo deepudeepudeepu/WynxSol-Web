@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useNearViewport } from "../../hooks/useNearViewport";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { createStudioChromeEnv } from "../../utils/threeStudioEnv";
 
@@ -113,6 +114,7 @@ export function PerceptionCorridorScene() {
   const reducedMotion = useReducedMotion();
 
   const wrapRef = useRef<HTMLElement | null>(null);
+  const isNearViewport = useNearViewport(wrapRef, "600px 0px");
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const stmtRef = useRef<HTMLDivElement | null>(null);
   const leftWordRef = useRef<HTMLSpanElement | null>(null);
@@ -121,6 +123,7 @@ export function PerceptionCorridorScene() {
   const descRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
+    if (!isNearViewport) return;
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
     if (!wrap || !canvas) return;
@@ -472,6 +475,8 @@ export function PerceptionCorridorScene() {
         scrub: 0.4,
         onUpdate: (self) => updateSceneForProgress(self.progress),
       });
+
+      ScrollTrigger.refresh();
     }
 
     return () => {
@@ -482,14 +487,14 @@ export function PerceptionCorridorScene() {
       disposables.forEach((d) => d.dispose());
       activeRenderer.dispose();
     };
-  }, [reducedMotion]);
+  }, [isNearViewport, reducedMotion]);
 
   return (
     <section
       ref={wrapRef}
       className="perception-wrap"
       id="scene-perception"
-      data-scene-index="02 | 08"
+      data-scene-index="02 | 09"
       aria-labelledby="perception-heading"
       style={reducedMotion ? { height: "auto", minHeight: "100vh" } : undefined}
     >

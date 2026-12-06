@@ -1,14 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { WYNXSOL_CONFIG } from "../../config/wynxsol";
+import { getServiceBySlug } from "../../data/services";
 import { useMeeting } from "../../context/MeetingContext";
 import { useNavigation } from "../../context/NavigationContext";
 import { useWhatsApp } from "../../context/WhatsAppContext";
 import { useMagnetic } from "../../hooks/useMagnetic";
 import { CustomCursor } from "./CustomCursor";
-import { LiquidChromeLoader } from "./LiquidChromeLoader";
 import { SmartLink } from "./SmartLink";
+
+const LiquidChromeLoader = lazy(() =>
+  import("./LiquidChromeLoader").then((m) => ({ default: m.LiquidChromeLoader }))
+);
 
 export function AppLayout() {
   const location = useLocation();
@@ -17,20 +21,39 @@ export function AppLayout() {
   const { openMeetingModal } = useMeeting();
 
   const isRestaurantPage = location.pathname.startsWith("/restaurant-ai");
-  const activePage = isRestaurantPage ? "restaurant-ai" : "company";
+  const isServicesHubPage = location.pathname === "/services";
+  const isServiceDetailPage = location.pathname.startsWith("/services/");
+  const isAboutPage = location.pathname === "/about";
+  const activePage = isRestaurantPage
+    ? "restaurant-ai"
+    : isServiceDetailPage
+    ? "service-detail"
+    : isServicesHubPage
+    ? "services"
+    : isAboutPage
+    ? "about"
+    : "company";
 
   const [showInitialLoader, setShowInitialLoader] = useState<boolean>(() => {
-    if (typeof window === "undefined") return true;
+    if (typeof window === "undefined") return false;
     const params = new URLSearchParams(window.location.search);
     if (params.has("loaderT")) return true;
-    return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const path = window.location.pathname;
+    if (path !== "/" && path !== "/index.html") return false;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    try {
+      if (window.sessionStorage.getItem("wynxsol_intro_seen") === "1") return false;
+    } catch {
+      // Ignore storage access errors in restricted browsers
+    }
+    return true;
   });
 
   const [sceneCounter, setSceneCounter] = useState(
-    activePage === "restaurant-ai" ? "CH 01 | 03" : "01 | 08"
+    activePage === "restaurant-ai" ? "CH 01 | 03" : "01 | 09"
   );
   const [activeCompanyRoute, setActiveCompanyRoute] = useState<
-    "company" | "capabilities" | "process" | "contact"
+    "company" | "process" | "contact"
   >("company");
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -51,33 +74,41 @@ export function AppLayout() {
     const backTopVisible = window.scrollY > 480;
     setShowBackToTop((prev) => (prev !== backTopVisible ? backTopVisible : prev));
 
-    const scenes = document.querySelectorAll<HTMLElement>("[data-scene-index]");
-    let currentIdx = activePage === "restaurant-ai" ? "CH 01 | 03" : "01 | 08";
-    scenes.forEach((s) => {
-      const rect = s.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.48 && s.dataset.sceneIndex) {
-        currentIdx = s.dataset.sceneIndex;
-      }
-    });
+    let currentIdx = "01 | 09";
+    if (activePage === "services") {
+      currentIdx = "SERVICES // 06";
+    } else if (activePage === "service-detail") {
+      const slug = location.pathname.replace(/^\/services\//, "").replace(/\/+$/, "");
+      const svc = getServiceBySlug(slug);
+      currentIdx = svc ? `SVC ${svc.index} | 06` : "SERVICES // 06";
+    } else if (activePage === "about") {
+      currentIdx = "ABOUT // WYNXSOL";
+    } else {
+      const scenes = document.querySelectorAll<HTMLElement>("[data-scene-index]");
+      currentIdx = activePage === "restaurant-ai" ? "CH 01 | 03" : "01 | 09";
+      scenes.forEach((s) => {
+        const rect = s.getBoundingClientRect();
+        if (rect.top <= window.innerHeight * 0.48 && s.dataset.sceneIndex) {
+          currentIdx = s.dataset.sceneIndex;
+        }
+      });
+    }
     setSceneCounter((prev) => (prev !== currentIdx ? currentIdx : prev));
 
     if (activePage === "company") {
-      const capEl = document.getElementById("scene-capabilities");
       const procEl = document.getElementById("scene-process");
       const contactEl = document.getElementById("contact") || document.getElementById("scene-contact");
       const threshold = window.innerHeight * 0.45;
 
-      let nextRoute: "company" | "capabilities" | "process" | "contact" = "company";
+      let nextRoute: "company" | "process" | "contact" = "company";
       if (contactEl && contactEl.getBoundingClientRect().top <= threshold) {
         nextRoute = "contact";
       } else if (procEl && procEl.getBoundingClientRect().top <= threshold) {
         nextRoute = "process";
-      } else if (capEl && capEl.getBoundingClientRect().top <= threshold) {
-        nextRoute = "capabilities";
       }
       setActiveCompanyRoute((prev) => (prev !== nextRoute ? nextRoute : prev));
     }
-  }, [activePage]);
+  }, [activePage, location.pathname]);
 
   useEffect(() => {
     const unregister = registerHudSync(updateScrollHud);
@@ -127,6 +158,11 @@ export function AppLayout() {
   }, [showInitialLoader, stopScroll, startScroll]);
 
   const handleLoaderComplete = useCallback(() => {
+    try {
+      window.sessionStorage.setItem("wynxsol_intro_seen", "1");
+    } catch {
+      // Ignore storage access errors in restricted browsers
+    }
     document.documentElement.style.overflow = "";
     document.body.style.overflow = "";
     startScroll();
@@ -148,7 +184,11 @@ export function AppLayout() {
 
   return (
     <>
-      {showInitialLoader && <LiquidChromeLoader onComplete={handleLoaderComplete} />}
+      {showInitialLoader && (
+        <Suspense fallback={null}>
+          <LiquidChromeLoader onComplete={handleLoaderComplete} />
+        </Suspense>
+      )}
 
       <a href="#main-content" className="skip-link">
         Skip to main content
@@ -163,15 +203,17 @@ export function AppLayout() {
 
       <header className="wynx-nav" id="wynx-header">
         <div className="wynx-nav__row">
-          <SmartLink to="/" className="wynx-brand" aria-label="Wynx Solutions Home">
+          <SmartLink to="/" className="wynx-brand" aria-label="WynxSol Home">
             {WYNXSOL_CONFIG.logoAssetPath.trim() !== "" && (
               <img
                 src={WYNXSOL_CONFIG.logoAssetPath}
-                alt="Wynx Solutions logo"
+                alt="WynxSol logo"
+                width={36}
+                height={19}
                 className="wynx-brand__img"
               />
             )}
-            <span>WYNX SOLUTIONS</span>
+            <span>WYNXSOL</span>
           </SmartLink>
 
           <nav aria-label="Primary Navigation">
@@ -180,6 +222,10 @@ export function AppLayout() {
                 const isActive =
                   activePage === "restaurant-ai"
                     ? route.id === "restaurant-ai"
+                    : activePage === "services" || activePage === "service-detail"
+                    ? route.id === "services"
+                    : activePage === "about"
+                    ? route.id === "about"
                     : route.id === activeCompanyRoute;
 
                 return (
@@ -291,7 +337,7 @@ export function AppLayout() {
               color: "var(--text-muted)",
             }}
           >
-            WYNX SOLUTIONS // NAVIGATION
+            WYNXSOL // NAVIGATION
           </span>
           <button
             type="button"
@@ -308,22 +354,32 @@ export function AppLayout() {
         <ul className="mobile-drawer__list">
           <li>
             <SmartLink
-              to="/#company"
+              to="/"
               className="mobile-drawer__link"
               tabIndex={drawerOpen ? 0 : -1}
               onClick={() => closeDrawer(false)}
             >
-              Company
+              Home
             </SmartLink>
           </li>
           <li>
             <SmartLink
-              to="/#scene-capabilities"
+              to="/services"
               className="mobile-drawer__link"
               tabIndex={drawerOpen ? 0 : -1}
               onClick={() => closeDrawer(false)}
             >
-              Capabilities
+              Services
+            </SmartLink>
+          </li>
+          <li>
+            <SmartLink
+              to="/about"
+              className="mobile-drawer__link"
+              tabIndex={drawerOpen ? 0 : -1}
+              onClick={() => closeDrawer(false)}
+            >
+              About
             </SmartLink>
           </li>
           <li>
@@ -400,7 +456,7 @@ export function AppLayout() {
         aria-hidden={!curtainState.visible}
       >
         <img src={WYNXSOL_CONFIG.logoAssetPath} alt="" className="page-curtain__logo" />
-        <span className="page-curtain__mark">WYNX SOLUTIONS</span>
+        <span className="page-curtain__mark">WYNXSOL</span>
         <span className="page-curtain__sub" id="curtain-dest">
           {curtainState.label}
         </span>
@@ -409,7 +465,9 @@ export function AppLayout() {
       <CustomCursor />
 
       <main id="main-content">
-        <Outlet />
+        <Suspense fallback={<div className="route-loading-fallback" aria-busy="true" />}>
+          <Outlet />
+        </Suspense>
       </main>
     </>
   );

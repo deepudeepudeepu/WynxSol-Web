@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { OpeningScene } from "../components/company/OpeningScene";
 import { PerceptionCorridorScene } from "../components/company/PerceptionCorridorScene";
 import { PhilosophyScene } from "../components/company/PhilosophyScene";
@@ -7,33 +5,12 @@ import { CapabilitiesScene } from "../components/company/CapabilitiesScene";
 import { WorkScene } from "../components/company/WorkScene";
 import { ProcessScene } from "../components/company/ProcessScene";
 import { FoundersScene } from "../components/company/FoundersScene";
+import { FaqScene } from "../components/company/FaqScene";
 import { ContactScene } from "../components/company/ContactScene";
+import { usePageSeo } from "../hooks/usePageSeo";
 
 export function CompanyPage() {
-  useEffect(() => {
-    document.title = "WynxSol — Intelligence, Engineered";
-    document.body.dataset.page = "company";
-
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        "content",
-        "WynxSol engineers custom AI systems, intelligent automation, computer vision and software infrastructure to move businesses forward."
-      );
-    }
-
-    const pageUrl = `${window.location.origin}/`;
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) {
-      canonical.setAttribute("href", pageUrl);
-    }
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) {
-      ogUrl.setAttribute("content", pageUrl);
-    }
-
-    ScrollTrigger.refresh();
-  }, []);
+  usePageSeo("/");
 
   return (
     <>
@@ -44,6 +21,7 @@ export function CompanyPage() {
       <WorkScene />
       <ProcessScene />
       <FoundersScene />
+      <FaqScene />
       <ContactScene />
     </>
   );

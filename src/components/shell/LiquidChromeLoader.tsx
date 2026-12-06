@@ -466,7 +466,9 @@ export function LiquidChromeLoader({ onComplete }: LiquidChromeLoaderProps) {
     window.addEventListener("resize", resize);
 
     let rafId: number | null = null;
+    let dismissTimerId: number | null = null;
     let dismissed = false;
+    let dismissing = false;
 
     const finish = () => {
       if (dismissed) return;
@@ -475,15 +477,32 @@ export function LiquidChromeLoader({ onComplete }: LiquidChromeLoaderProps) {
         window.cancelAnimationFrame(rafId);
         rafId = null;
       }
+      if (dismissTimerId !== null) {
+        window.clearTimeout(dismissTimerId);
+        dismissTimerId = null;
+      }
       onCompleteRef.current();
     };
 
+    const dismissEarly = () => {
+      if (hasFixedT || dismissed || dismissing) return;
+      dismissing = true;
+      wrap.style.transition = "opacity 0.2s ease";
+      wrap.style.opacity = "0";
+      dismissTimerId = window.setTimeout(finish, 200);
+    };
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !hasFixedT) {
-        finish();
+      if (!hasFixedT && (e.key === "Escape" || e.key === "Enter" || e.key === " ")) {
+        dismissEarly();
       }
     };
     window.addEventListener("keydown", onKeyDown);
+    if (!hasFixedT) {
+      window.addEventListener("pointerdown", dismissEarly, { passive: true });
+      window.addEventListener("wheel", dismissEarly, { passive: true });
+      window.addEventListener("touchstart", dismissEarly, { passive: true });
+    }
 
     // Deterministic static frame mode for QA screenshots (?loaderT=0..1)
     if (hasFixedT) {
@@ -504,10 +523,10 @@ export function LiquidChromeLoader({ onComplete }: LiquidChromeLoaderProps) {
       };
     }
 
-    // Main timed playback: 5.2s choreography -> 0.65s centered hold -> 0.85s dissolve
-    const MAIN_MS = 5200;
-    const HOLD_MS = 650;
-    const EXIT_MS = 850;
+    // Tightened timed playback (~2.45s): 1.85s choreography -> 0.22s centered hold -> 0.38s dissolve
+    const MAIN_MS = 1850;
+    const HOLD_MS = 220;
+    const EXIT_MS = 380;
     const TOTAL_MS = MAIN_MS + HOLD_MS + EXIT_MS;
     const startMs = performance.now();
 
@@ -517,11 +536,11 @@ export function LiquidChromeLoader({ onComplete }: LiquidChromeLoaderProps) {
 
       const prog = Math.min(1, elapsed / MAIN_MS);
       uniforms.uProgress.value = prog;
-      uniforms.uTime.value = elapsed * 0.001;
+      uniforms.uTime.value = (elapsed / MAIN_MS) * 5.2;
 
       const sweepNorm = Math.max(
         0,
-        Math.min(1, (elapsed - MAIN_MS * 0.82) / (MAIN_MS * 0.22 + HOLD_MS * 0.45))
+        Math.min(1, (elapsed - MAIN_MS * 0.8) / (MAIN_MS * 0.2 + HOLD_MS * 0.45))
       );
       uniforms.uSweep.value = -1.7 + sweepNorm * 3.4;
 
@@ -530,8 +549,8 @@ export function LiquidChromeLoader({ onComplete }: LiquidChromeLoaderProps) {
         const easedExit = exitNorm * exitNorm * (3 - 2 * exitNorm);
         uniforms.uExit.value = easedExit;
 
-        if (elapsed > MAIN_MS + HOLD_MS + 400) {
-          const cssFade = Math.min(1, (elapsed - (MAIN_MS + HOLD_MS + 400)) / 450);
+        if (!dismissing && elapsed > MAIN_MS + HOLD_MS + 140) {
+          const cssFade = Math.min(1, (elapsed - (MAIN_MS + HOLD_MS + 140)) / 240);
           wrap.style.opacity = String(Math.max(0, 1 - cssFade));
         }
       }
@@ -550,8 +569,12 @@ export function LiquidChromeLoader({ onComplete }: LiquidChromeLoaderProps) {
 
     return () => {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
+      if (dismissTimerId !== null) window.clearTimeout(dismissTimerId);
       window.removeEventListener("resize", resize);
       window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", dismissEarly);
+      window.removeEventListener("wheel", dismissEarly);
+      window.removeEventListener("touchstart", dismissEarly);
       geometry.dispose();
       material.dispose();
       activeRenderer.dispose();

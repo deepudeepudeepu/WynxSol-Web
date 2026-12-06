@@ -5,18 +5,22 @@ export interface FounderInfo {
   role: string;
   initials: string;
   photoPath: string;
+  photoWidth: number;
+  photoHeight: number;
   photoPosition: string;
   photoScale: number;
 }
 
 export interface NavRouteItem {
-  id: "company" | "capabilities" | "process" | "restaurant-ai" | "contact";
+  id: "services" | "about" | "process" | "restaurant-ai" | "contact";
   label: string;
   to: string;
 }
 
 export interface WynxsolConfig {
   companyName: string;
+  slogan: string;
+  location: string;
   tagline: string;
   description: string;
   whatsappNumber: string;
@@ -45,6 +49,8 @@ export interface WynxsolConfig {
  */
 export const WYNXSOL_CONFIG: WynxsolConfig = {
   companyName: "WynxSol",
+  slogan: "You envision it, we engineer it.",
+  location: "Islamabad, Pakistan",
   tagline: "Intelligence, software and systems engineered to move businesses forward.",
   description:
     "WynxSol engineers custom AI systems, dynamic software and intelligent workflows that eliminate manual work and drive measurable growth.",
@@ -67,6 +73,8 @@ export const WYNXSOL_CONFIG: WynxsolConfig = {
       role: "CEO & Founder",
       initials: "DR",
       photoPath: "/assets/founders/deepak-raj.jpg",
+      photoWidth: 802,
+      photoHeight: 1024,
       photoPosition: "50% 12%",
       photoScale: 1.24,
     },
@@ -77,6 +85,8 @@ export const WYNXSOL_CONFIG: WynxsolConfig = {
       role: "CTO & Co-Founder",
       initials: "MR",
       photoPath: "/assets/founders/muhammad-measam-raza.jpg",
+      photoWidth: 799,
+      photoHeight: 1024,
       photoPosition: "50% 18%",
       photoScale: 1.02,
     },
@@ -87,14 +97,16 @@ export const WYNXSOL_CONFIG: WynxsolConfig = {
       role: "Co-Founder",
       initials: "AM",
       photoPath: "/assets/founders/abdul-mutlib-ali.jpg",
+      photoWidth: 764,
+      photoHeight: 1024,
       photoPosition: "50% 14%",
       photoScale: 1.0,
     },
   ],
 
   routes: [
-    { id: "company", label: "Company", to: "/#company" },
-    { id: "capabilities", label: "Capabilities", to: "/#scene-capabilities" },
+    { id: "services", label: "Services", to: "/services" },
+    { id: "about", label: "About", to: "/about" },
     { id: "process", label: "Process", to: "/#scene-process" },
     { id: "restaurant-ai", label: "Restaurant Intelligence", to: "/restaurant-ai" },
     { id: "contact", label: "Contact", to: "/#contact" },

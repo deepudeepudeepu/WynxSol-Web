@@ -65,7 +65,7 @@ export function OpeningScene() {
         },
       });
 
-      // Phase 2: Footer cue clears early while "Wynx Solutions" stays visible until 3D halves enter
+      // Phase 2: Footer cue clears early while "WynxSol" stays visible until 3D halves enter
       tl.to(
         footerRowRef.current,
         {
@@ -152,7 +152,7 @@ export function OpeningScene() {
       ref={wrapRef}
       className="opening-wrap"
       id="company"
-      data-scene-index="01 | 08"
+      data-scene-index="01 | 09"
       aria-labelledby="opening-heading"
       style={reducedMotion ? { height: "auto", minHeight: "100vh" } : undefined}
     >
@@ -166,12 +166,16 @@ export function OpeningScene() {
           </span>
 
           <div className="opening-arena">
-            {!reducedMotion && (
+            {reducedMotion ? (
+              <h1 id="opening-heading" className="sr-only">
+                WynxSol — Custom Software &amp; AI Development Company in Islamabad
+              </h1>
+            ) : (
               <div ref={titleWrapRef} className="opening-title-wrap">
                 <h1 className="opening-wynxsol-title" ref={titleHeadingRef} id="opening-heading">
                   <span className="line-mask opening-title-mask">
                     <span className="opening-intro-reveal opening-title-text">
-                      Wynx Solutions
+                      WynxSol
                     </span>
                   </span>
                 </h1>
@@ -195,7 +199,7 @@ export function OpeningScene() {
               >
                 <img
                   src={WYNXSOL_CONFIG.logoImagePath}
-                  alt="Wynx Solutions official metallic WS emblem"
+                  alt="WynxSol official metallic WS emblem"
                   className="opening-logo-img"
                   decoding="async"
                 />
@@ -210,7 +214,7 @@ export function OpeningScene() {
               <div ref={captionLinesRef} className="opening-caption-stack">
                 <span className="line-mask">
                   <span className="opening-caption-line opening-logo-wordmark">
-                    WYNX SOLUTIONS
+                    WYNXSOL
                   </span>
                 </span>
                 <span className="line-mask">
