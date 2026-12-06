@@ -1,4 +1,5 @@
 import { WYNXSOL_CONFIG } from "../config/wynxsol";
+import { BLOG_ARTICLES, getBlogArticleBySlug, type BlogArticleData } from "./blog";
 import { CAPABILITIES, PHILOSOPHY_PILLARS, PROCESS_STAGES } from "./company";
 import { PROBLEM_BEATS, SOLUTION_LAYERS } from "./restaurant";
 import {
@@ -21,7 +22,9 @@ export type BodyPageType =
   | "about"
   | "services"
   | "service-detail"
-  | "restaurant-ai";
+  | "restaurant-ai"
+  | "blog"
+  | "blog-detail";
 
 export interface BreadcrumbItem {
   name: string;
@@ -34,7 +37,7 @@ export interface RouteSeoConfig {
   title: string;
   description: string;
   canonicalUrl: string;
-  ogType: "website";
+  ogType: "website" | "article";
   ogSiteName: string;
   ogImage: string;
   ogImageAlt: string;
@@ -100,6 +103,7 @@ export function buildOrganizationSchema(siteUrl: string): Record<string, unknown
       addressCountry: "PK",
     },
     areaServed: AREA_SERVED_PLACES,
+    sameAs: WYNXSOL_CONFIG.sameAs,
     founder: WYNXSOL_CONFIG.founders.map((f) => ({
       "@type": "Person",
       name: f.name,
@@ -207,6 +211,38 @@ export function buildServiceSchema(
   };
 }
 
+export function buildBlogPostingSchema(
+  siteUrl: string,
+  article: BlogArticleData
+): Record<string, unknown> {
+  const base = stripTrailingSlash(siteUrl);
+  const url = buildCanonicalUrl(base, article.path);
+  const author = WYNXSOL_CONFIG.founders.find((f) => f.id === article.authorId);
+
+  return {
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+    },
+    headline: article.title,
+    description: article.seoDescription,
+    image: `${base}/assets/wynxsol-logo.jpg`,
+    datePublished: article.publishedAt,
+    dateModified: SITE_LASTMOD,
+    articleSection: article.category,
+    keywords: article.keywords.join(", "),
+    inLanguage: "en",
+    author: {
+      "@type": "Person",
+      name: author?.name || BRAND_NAME,
+      jobTitle: author?.role,
+    },
+    publisher: { "@id": `${base}/#organization` },
+  };
+}
+
 function createRouteConfig(
   siteUrl: string,
   params: {
@@ -214,6 +250,7 @@ function createRouteConfig(
     bodyPage: BodyPageType;
     title: string;
     description: string;
+    ogType?: "website" | "article";
     changefreq: "weekly" | "monthly";
     priority: string;
     graphNodes: Record<string, unknown>[];
@@ -227,7 +264,7 @@ function createRouteConfig(
     title: params.title,
     description: params.description,
     canonicalUrl,
-    ogType: "website",
+    ogType: params.ogType || "website",
     ogSiteName: BRAND_NAME,
     ogImage: `${base}/assets/wynxsol-logo.jpg`,
     ogImageAlt: "WynxSol metallic WS emblem",
@@ -365,12 +402,69 @@ export function getAllRouteSeoConfigs(siteUrl: string = DEFAULT_SITE_URL): Route
     ],
   });
 
+  const blogHubUrl = buildCanonicalUrl(base, "/blog");
+  const blogHubConfig = createRouteConfig(base, {
+    path: "/blog",
+    bodyPage: "blog",
+    title: "Engineering Blog — Production AI, Automation & Software | WynxSol",
+    description:
+      "Technical articles and architectural teardowns on production AI agents, intelligent workflow automation, privacy-first computer vision, and SaaS engineering by WynxSol.",
+    changefreq: "weekly",
+    priority: "0.9",
+    graphNodes: [
+      {
+        "@type": "CollectionPage",
+        "@id": `${blogHubUrl}#webpage`,
+        url: blogHubUrl,
+        name: "WynxSol Engineering Blog",
+        isPartOf: { "@id": `${base}/#website` },
+        about: { "@id": `${base}/#organization` },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: BLOG_ARTICLES.map((article, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            name: article.title,
+            url: buildCanonicalUrl(base, article.path),
+          })),
+        },
+      },
+      buildBreadcrumbSchema(base, [
+        { name: "Home", path: "/" },
+        { name: "Blog", path: "/blog" },
+      ]),
+    ],
+  });
+
+  const blogDetailConfigs = BLOG_ARTICLES.map((article) =>
+    createRouteConfig(base, {
+      path: article.path,
+      bodyPage: "blog-detail",
+      title: article.seoTitle,
+      description: article.seoDescription,
+      ogType: "article",
+      changefreq: "monthly",
+      priority: "0.85",
+      graphNodes: [
+        buildBlogPostingSchema(base, article),
+        buildBreadcrumbSchema(base, [
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+          { name: article.title, path: article.path },
+        ]),
+        ...(article.faqs.length > 0 ? [buildFaqSchema(article.faqs)] : []),
+      ],
+    })
+  );
+
   return [
     homeConfig,
     aboutConfig,
     servicesHubConfig,
     ...serviceDetailConfigs,
     restaurantConfig,
+    blogHubConfig,
+    ...blogDetailConfigs,
   ];
 }
 
@@ -423,6 +517,7 @@ function renderNavHtml(): string {
     <a href="/services" style="color:#d4d4d8">Services</a>
     <a href="/about" style="color:#d4d4d8">About</a>
     <a href="/restaurant-ai" style="color:#d4d4d8">Restaurant Intelligence</a>
+    <a href="/blog" style="color:#d4d4d8">Blog</a>
     <a href="/#contact" style="color:#d4d4d8">Contact</a>
   </nav>
 </header>`;
@@ -437,7 +532,7 @@ function renderFooterHtml(): string {
   <p><strong style="color:#fff">${BRAND_NAME}</strong> — ${escapeHtml(BRAND_SLOGAN)}</p>
   <p>Islamabad, Pakistan &middot; Serving Pakistan, United States, United Kingdom &amp; United Arab Emirates</p>
   <p>Email: <a href="mailto:${escapeHtml(WYNXSOL_CONFIG.contactEmail)}" style="color:#fff">${escapeHtml(WYNXSOL_CONFIG.contactEmail)}</a></p>
-  <p>Services: ${serviceLinks}</p>
+  <p>Services: ${serviceLinks} &middot; <a href="/blog" style="color:#d4d4d8">Engineering Blog</a></p>
 </footer>`;
 }
 
@@ -599,6 +694,40 @@ export function buildRoutePreRenderHtml(
     <ul>${idealForHtml}</ul>
   </section>
   ${renderFaqSectionHtml(service.faqs)}
+</main>`;
+  } else if (normalized === "/blog") {
+    const articlesHtml = BLOG_ARTICLES.map(
+      (a) => `<article style="margin-bottom:24px">
+  <h2><a href="${escapeHtml(a.path)}" style="color:#fff">${escapeHtml(a.title)}</a></h2>
+  <p>${escapeHtml(a.category)} &middot; ${escapeHtml(a.publishedAt)} &middot; ${escapeHtml(a.readTime)}</p>
+  <p>${escapeHtml(a.seoDescription)}</p>
+</article>`
+    ).join("\n");
+
+    mainBody = `<main style="background:#000;color:#fff;font-family:sans-serif;padding:48px 24px;max-width:960px;margin:0 auto">
+  <nav aria-label="Breadcrumb"><a href="/" style="color:#d4d4d8">Home</a> / Blog</nav>
+  <h1>WynxSol Engineering Blog</h1>
+  <p>${escapeHtml(config.description)}</p>
+  ${articlesHtml}
+</main>`;
+  } else if (normalized.startsWith("/blog/")) {
+    const slug = normalized.replace("/blog/", "");
+    const article = getBlogArticleBySlug(slug) || BLOG_ARTICLES[0];
+    const sectionsHtml = article.sections
+      .map(
+        (sec) => `<section style="margin-top:24px">
+  <h2>${escapeHtml(sec.heading)}</h2>
+  ${sec.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n  ")}
+</section>`
+      )
+      .join("\n");
+
+    mainBody = `<main style="background:#000;color:#fff;font-family:sans-serif;padding:48px 24px;max-width:960px;margin:0 auto">
+  <nav aria-label="Breadcrumb"><a href="/" style="color:#d4d4d8">Home</a> / <a href="/blog" style="color:#d4d4d8">Blog</a> / ${escapeHtml(article.category)}</nav>
+  <h1>${escapeHtml(article.title)}</h1>
+  <p><strong>TL;DR:</strong> ${escapeHtml(article.tldr)}</p>
+  ${sectionsHtml}
+  ${renderFaqSectionHtml(article.faqs)}
 </main>`;
   }
 

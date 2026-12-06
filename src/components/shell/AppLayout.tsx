@@ -2,6 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useSta
 import { Outlet, useLocation } from "react-router-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { WYNXSOL_CONFIG } from "../../config/wynxsol";
+import { BLOG_ARTICLES, getBlogArticleBySlug } from "../../data/blog";
 import { getServiceBySlug } from "../../data/services";
 import { useMeeting } from "../../context/MeetingContext";
 import { shouldShowIntroLoader, useNavigation } from "../../context/NavigationContext";
@@ -30,6 +31,8 @@ export function AppLayout() {
   const isRestaurantPage = location.pathname.startsWith("/restaurant-ai");
   const isServicesHubPage = location.pathname === "/services";
   const isServiceDetailPage = location.pathname.startsWith("/services/");
+  const isBlogHubPage = location.pathname === "/blog";
+  const isBlogDetailPage = location.pathname.startsWith("/blog/");
   const isAboutPage = location.pathname === "/about";
   const activePage = isRestaurantPage
     ? "restaurant-ai"
@@ -37,6 +40,10 @@ export function AppLayout() {
     ? "service-detail"
     : isServicesHubPage
     ? "services"
+    : isBlogDetailPage
+    ? "blog-detail"
+    : isBlogHubPage
+    ? "blog"
     : isAboutPage
     ? "about"
     : "company";
@@ -77,6 +84,12 @@ export function AppLayout() {
       const slug = location.pathname.replace(/^\/services\//, "").replace(/\/+$/, "");
       const svc = getServiceBySlug(slug);
       currentIdx = svc ? `SVC ${svc.index} | 06` : "SERVICES // 06";
+    } else if (activePage === "blog") {
+      currentIdx = `BLOG // 0${BLOG_ARTICLES.length}`;
+    } else if (activePage === "blog-detail") {
+      const slug = location.pathname.replace(/^\/blog\//, "").replace(/\/+$/, "");
+      const post = getBlogArticleBySlug(slug);
+      currentIdx = post ? `BLOG ${post.index} | 0${BLOG_ARTICLES.length}` : `BLOG // 0${BLOG_ARTICLES.length}`;
     } else if (activePage === "about") {
       currentIdx = "ABOUT // WYNXSOL";
     } else {
@@ -226,6 +239,8 @@ export function AppLayout() {
                     ? route.id === "restaurant-ai"
                     : activePage === "services" || activePage === "service-detail"
                     ? route.id === "services"
+                    : activePage === "blog" || activePage === "blog-detail"
+                    ? route.id === "blog"
                     : activePage === "about"
                     ? route.id === "about"
                     : route.id === activeCompanyRoute;

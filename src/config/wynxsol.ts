@@ -12,7 +12,7 @@ export interface FounderInfo {
 }
 
 export interface NavRouteItem {
-  id: "services" | "about" | "process" | "restaurant-ai" | "contact";
+  id: "services" | "about" | "process" | "restaurant-ai" | "blog" | "contact";
   label: string;
   to: string;
 }
@@ -29,6 +29,7 @@ export interface WynxsolConfig {
   logoImagePath: string;
   contactEmail: string;
   web3formsAccessKey: string;
+  sameAs: string[];
   founders: FounderInfo[];
   routes: NavRouteItem[];
 }
@@ -64,6 +65,7 @@ export const WYNXSOL_CONFIG: WynxsolConfig = {
 
   contactEmail: "wynx.sol@gmail.com",
   web3formsAccessKey: "f13799e1-2724-423f-814c-fea860b1c4a3",
+  sameAs: ["https://www.linkedin.com/company/wynx-sol/"],
 
   founders: [
     {
@@ -109,6 +111,7 @@ export const WYNXSOL_CONFIG: WynxsolConfig = {
     { id: "about", label: "About", to: "/about" },
     { id: "process", label: "Process", to: "/#scene-process" },
     { id: "restaurant-ai", label: "Restaurant Intelligence", to: "/restaurant-ai" },
+    { id: "blog", label: "Blog", to: "/blog" },
     { id: "contact", label: "Contact", to: "/#contact" },
   ],
 };

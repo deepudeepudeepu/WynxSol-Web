@@ -20,6 +20,7 @@ export function SiteFooter() {
             <SmartLink to="/services">Services</SmartLink>
             <SmartLink to="/about">About</SmartLink>
             <SmartLink to="/restaurant-ai">Restaurant Intelligence &rarr;</SmartLink>
+            <SmartLink to="/blog">Blog</SmartLink>
             <SmartLink to="/#contact">Contact</SmartLink>
           </div>
 
