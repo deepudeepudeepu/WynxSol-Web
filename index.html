@@ -100,6 +100,37 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <style>
+      html, body { background: #050505; }
+      html.wynx-js-boot #root { visibility: hidden; }
+      html.wynx-intro-boot::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 499;
+        background: #050505;
+        pointer-events: none;
+      }
+    </style>
+    <script>
+      (function () {
+        var ua = navigator.userAgent || "";
+        if (/bot|googlebot|google-inspectiontool|crawler|spider|bingbot|lighthouse/i.test(ua)) return;
+        var root = document.documentElement;
+        root.classList.add("wynx-js-boot");
+        var p = window.location.pathname;
+        var hasLoaderT = /[?&]loaderT(=|&|$)/.test(window.location.search);
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var seen = false;
+        try { seen = window.sessionStorage.getItem("wynxsol_intro_seen") === "1"; } catch (e) {}
+        if (hasLoaderT || ((p === "/" || p === "/index.html") && !reduced && !seen)) {
+          root.classList.add("wynx-intro-boot");
+        }
+        window.setTimeout(function () {
+          root.classList.remove("wynx-js-boot", "wynx-intro-boot");
+        }, 4000);
+      })();
+    </script>
   </head>
   <body data-page="company">
     <div id="root"></div>

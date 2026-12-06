@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { WYNXSOL_CONFIG } from "../../config/wynxsol";
@@ -141,6 +141,10 @@ export function AppLayout() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [drawerOpen, closeDrawer]);
 
+  useLayoutEffect(() => {
+    document.documentElement.classList.remove("wynx-js-boot", "wynx-intro-boot");
+  }, []);
+
   useEffect(() => {
     setIntroLoaderActive(showInitialLoader);
     if (!showInitialLoader) return;
@@ -183,7 +187,7 @@ export function AppLayout() {
   return (
     <>
       {showInitialLoader && (
-        <Suspense fallback={null}>
+        <Suspense fallback={<div className="liquid-loader" aria-hidden="true" />}>
           <LiquidChromeLoader onComplete={handleLoaderComplete} />
         </Suspense>
       )}

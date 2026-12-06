@@ -407,7 +407,7 @@ html[data-surface-mode="light"] .wynx-cursor-ring.is-hovering {
 .liquid-loader {
   position: fixed;
   inset: 0;
-  z-index: 500;
+  z-index: 800;
   background: #050505;
   pointer-events: auto;
   will-change: opacity;
