@@ -40,6 +40,10 @@ export function AppLayout() {
     if (params.has("loaderT")) return true;
     const path = window.location.pathname;
     if (path !== "/" && path !== "/index.html") return false;
+    const ua = navigator.userAgent || "";
+    if (/bot|googlebot|google-inspectiontool|crawler|spider|bingbot|lighthouse/i.test(ua)) {
+      return false;
+    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
     try {
       if (window.sessionStorage.getItem("wynxsol_intro_seen") === "1") return false;

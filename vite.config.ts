@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import {
   DEFAULT_SITE_URL,
   buildRoutePreRenderHtml,
@@ -122,10 +122,11 @@ function cloudflareSiteUrlPlugin(siteUrl: string): Plugin {
         if (routeConfig.path === "/") {
           writeFileSync(indexPath, renderedHtml, "utf8");
         } else {
-          const relSubDir = routeConfig.path.replace(/^\/+/, "");
-          const routeDir = resolve(outDir, relSubDir);
-          mkdirSync(routeDir, { recursive: true });
-          writeFileSync(resolve(routeDir, "index.html"), renderedHtml, "utf8");
+          // Flat .html files avoid Cloudflare Pages 308 trailing-slash redirects
+          const relSubPath = routeConfig.path.replace(/^\/+/, "");
+          const targetPath = resolve(outDir, `${relSubPath}.html`);
+          mkdirSync(dirname(targetPath), { recursive: true });
+          writeFileSync(targetPath, renderedHtml, "utf8");
         }
       }
     },

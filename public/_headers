@@ -10,13 +10,22 @@
 /about
   Cache-Control: public, max-age=0, must-revalidate
 
+/about.html
+  Cache-Control: public, max-age=0, must-revalidate
+
 /services
+  Cache-Control: public, max-age=0, must-revalidate
+
+/services.html
   Cache-Control: public, max-age=0, must-revalidate
 
 /services/*
   Cache-Control: public, max-age=0, must-revalidate
 
 /restaurant-ai
+  Cache-Control: public, max-age=0, must-revalidate
+
+/restaurant-ai.html
   Cache-Control: public, max-age=0, must-revalidate
 
 /assets/*.js
@@ -35,4 +44,5 @@
   Cache-Control: public, max-age=3600
 
 /sitemap.xml
+  Content-Type: application/xml; charset=utf-8
   Cache-Control: public, max-age=3600
