@@ -65,7 +65,10 @@ export const WYNXSOL_CONFIG: WynxsolConfig = {
 
   contactEmail: "wynx.sol@gmail.com",
   web3formsAccessKey: "f13799e1-2724-423f-814c-fea860b1c4a3",
-  sameAs: ["https://www.linkedin.com/company/wynx-sol/"],
+  sameAs: [
+    "https://www.linkedin.com/company/wynx-sol/",
+    "https://github.com/wynxsol",
+  ],
 
   founders: [
     {
