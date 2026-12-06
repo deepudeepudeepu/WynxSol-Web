@@ -2,6 +2,7 @@ import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { WYNXSOL_CONFIG } from "../../config/wynxsol";
+import { useNavigation } from "../../context/NavigationContext";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { OpeningLogo3DCanvas } from "./OpeningLogo3DCanvas";
 
@@ -9,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function OpeningScene() {
   const reducedMotion = useReducedMotion();
+  const { isIntroLoaderActive } = useNavigation();
   const [webglFailed, setWebglFailed] = useState(false);
 
   const wrapRef = useRef<HTMLElement | null>(null);
@@ -183,13 +185,15 @@ export function OpeningScene() {
             )}
 
             {!webglFailed ? (
-              <div className="opening-logo-3d-layer" id="opening-logo-stage">
-                <OpeningLogo3DCanvas
-                  progressRef={progressRef}
-                  reducedMotion={reducedMotion}
-                  onWebGLFallback={handleWebGLFallback}
-                />
-              </div>
+              !isIntroLoaderActive && (
+                <div className="opening-logo-3d-layer" id="opening-logo-stage">
+                  <OpeningLogo3DCanvas
+                    progressRef={progressRef}
+                    reducedMotion={reducedMotion}
+                    onWebGLFallback={handleWebGLFallback}
+                  />
+                </div>
+              )
             ) : (
               <div
                 ref={fallbackFrameRef}

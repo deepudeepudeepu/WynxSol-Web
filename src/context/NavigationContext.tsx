@@ -23,6 +23,8 @@ export interface CurtainState {
 
 interface NavigationContextValue {
   curtainState: CurtainState;
+  isIntroLoaderActive: boolean;
+  setIntroLoaderActive: (active: boolean) => void;
   navigateWithCurtain: (to: string, customLabel?: string) => void;
   scrollToHash: (rawHash: string) => void;
   scrollToTop: () => void;
@@ -30,6 +32,25 @@ interface NavigationContextValue {
   startScroll: () => void;
   registerHudSync: (fn: () => void) => () => void;
   triggerHudSync: () => void;
+}
+
+export function shouldShowIntroLoader(): boolean {
+  if (typeof window === "undefined") return false;
+  const params = new URLSearchParams(window.location.search);
+  if (params.has("loaderT")) return true;
+  const path = window.location.pathname;
+  if (path !== "/" && path !== "/index.html") return false;
+  const ua = navigator.userAgent || "";
+  if (/bot|googlebot|google-inspectiontool|crawler|spider|bingbot|lighthouse/i.test(ua)) {
+    return false;
+  }
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  try {
+    if (window.sessionStorage.getItem("wynxsol_intro_seen") === "1") return false;
+  } catch {
+    // Ignore storage access errors in restricted browsers
+  }
+  return true;
 }
 
 const NavigationContext = createContext<NavigationContextValue | null>(null);
@@ -67,6 +88,9 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     visible: false,
     label: "ENTERING ENVIRONMENT",
   });
+  const [isIntroLoaderActive, setIntroLoaderActive] = useState<boolean>(() =>
+    shouldShowIntroLoader()
+  );
 
   useEffect(() => {
     if ("scrollRestoration" in window.history) {
@@ -261,6 +285,8 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   const value = useMemo<NavigationContextValue>(
     () => ({
       curtainState,
+      isIntroLoaderActive,
+      setIntroLoaderActive,
       navigateWithCurtain,
       scrollToHash,
       scrollToTop,
@@ -271,6 +297,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     }),
     [
       curtainState,
+      isIntroLoaderActive,
       navigateWithCurtain,
       scrollToHash,
       scrollToTop,

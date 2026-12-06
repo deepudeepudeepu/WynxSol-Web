@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { WYNXSOL_CONFIG } from "../../config/wynxsol";
 import { getServiceBySlug } from "../../data/services";
 import { useMeeting } from "../../context/MeetingContext";
-import { useNavigation } from "../../context/NavigationContext";
+import { shouldShowIntroLoader, useNavigation } from "../../context/NavigationContext";
 import { useWhatsApp } from "../../context/WhatsAppContext";
 import { useMagnetic } from "../../hooks/useMagnetic";
 import { CustomCursor } from "./CustomCursor";
@@ -16,7 +16,14 @@ const LiquidChromeLoader = lazy(() =>
 
 export function AppLayout() {
   const location = useLocation();
-  const { curtainState, registerHudSync, scrollToTop, stopScroll, startScroll } = useNavigation();
+  const {
+    curtainState,
+    setIntroLoaderActive,
+    registerHudSync,
+    scrollToTop,
+    stopScroll,
+    startScroll,
+  } = useNavigation();
   const { openWhatsApp } = useWhatsApp();
   const { openMeetingModal } = useMeeting();
 
@@ -34,24 +41,9 @@ export function AppLayout() {
     ? "about"
     : "company";
 
-  const [showInitialLoader, setShowInitialLoader] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    const params = new URLSearchParams(window.location.search);
-    if (params.has("loaderT")) return true;
-    const path = window.location.pathname;
-    if (path !== "/" && path !== "/index.html") return false;
-    const ua = navigator.userAgent || "";
-    if (/bot|googlebot|google-inspectiontool|crawler|spider|bingbot|lighthouse/i.test(ua)) {
-      return false;
-    }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-    try {
-      if (window.sessionStorage.getItem("wynxsol_intro_seen") === "1") return false;
-    } catch {
-      // Ignore storage access errors in restricted browsers
-    }
-    return true;
-  });
+  const [showInitialLoader, setShowInitialLoader] = useState<boolean>(() =>
+    shouldShowIntroLoader()
+  );
 
   const [sceneCounter, setSceneCounter] = useState(
     activePage === "restaurant-ai" ? "CH 01 | 03" : "01 | 09"
@@ -150,16 +142,18 @@ export function AppLayout() {
   }, [drawerOpen, closeDrawer]);
 
   useEffect(() => {
+    setIntroLoaderActive(showInitialLoader);
     if (!showInitialLoader) return;
     stopScroll();
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
     return () => {
+      setIntroLoaderActive(false);
       document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
       startScroll();
     };
-  }, [showInitialLoader, stopScroll, startScroll]);
+  }, [showInitialLoader, setIntroLoaderActive, stopScroll, startScroll]);
 
   const handleLoaderComplete = useCallback(() => {
     try {

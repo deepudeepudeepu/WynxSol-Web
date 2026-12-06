@@ -338,18 +338,19 @@ void main() {
   vec3 ro = vec3(0.0, 0.0, camZ);
   vec3 rd = normalize(vec3(uv, -1.85));
 
-  // Conservative sphere tracing (0.58 step) for zero surface tearing during convergence
+  // Optimized sphere tracing with early Z-plane background exit for smooth 60fps
   float t = 0.0;
-  float maxT = 10.5;
+  float maxT = 8.0;
   bool hit = false;
-  for (int i = 0; i < 96; i++) {
+  for (int i = 0; i < 56; i++) {
     vec3 p = ro + rd * t;
+    if (p.z < -0.9 && rd.z < 0.0) break;
     float d = mapScene(p);
-    if (d < 0.0012) {
+    if (d < 0.002) {
       hit = true;
       break;
     }
-    t += max(d * 0.58, 0.0028);
+    t += max(d * 0.72, 0.004);
     if (t > maxT) break;
   }
 
@@ -418,7 +419,7 @@ export function LiquidChromeLoader({ onComplete }: LiquidChromeLoaderProps) {
         alpha: false,
         powerPreference: "high-performance",
       });
-      const maxDpr = window.innerWidth <= 768 ? 1.25 : 1.5;
+      const maxDpr = window.innerWidth <= 768 ? 0.85 : 1.0;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
     } catch {
       renderer = null;
@@ -456,7 +457,8 @@ export function LiquidChromeLoader({ onComplete }: LiquidChromeLoaderProps) {
     const resize = () => {
       const w = Math.max(1, window.innerWidth);
       const h = Math.max(1, window.innerHeight);
-      activeRenderer.setSize(w, h, false);
+      const renderScale = w > 1280 ? 1280 / w : 1;
+      activeRenderer.setSize(Math.round(w * renderScale), Math.round(h * renderScale), false);
       activeRenderer.getDrawingBufferSize(uniforms.uResolution.value);
       if (hasFixedT) {
         activeRenderer.render(scene, camera);
@@ -523,15 +525,18 @@ export function LiquidChromeLoader({ onComplete }: LiquidChromeLoaderProps) {
       };
     }
 
-    // Tightened timed playback (~2.45s): 1.85s choreography -> 0.22s centered hold -> 0.38s dissolve
-    const MAIN_MS = 1850;
-    const HOLD_MS = 220;
-    const EXIT_MS = 380;
+    // Smooth ~2.78s timed playback: pre-warm shader first so compilation doesn't skip frames
+    activeRenderer.render(scene, camera);
+
+    const MAIN_MS = 2100;
+    const HOLD_MS = 260;
+    const EXIT_MS = 420;
     const TOTAL_MS = MAIN_MS + HOLD_MS + EXIT_MS;
-    const startMs = performance.now();
+    let startMs: number | null = null;
 
     const tick = (now: number) => {
       if (dismissed) return;
+      if (startMs === null) startMs = now;
       const elapsed = now - startMs;
 
       const prog = Math.min(1, elapsed / MAIN_MS);
@@ -549,8 +554,8 @@ export function LiquidChromeLoader({ onComplete }: LiquidChromeLoaderProps) {
         const easedExit = exitNorm * exitNorm * (3 - 2 * exitNorm);
         uniforms.uExit.value = easedExit;
 
-        if (!dismissing && elapsed > MAIN_MS + HOLD_MS + 140) {
-          const cssFade = Math.min(1, (elapsed - (MAIN_MS + HOLD_MS + 140)) / 240);
+        if (!dismissing && elapsed > MAIN_MS + HOLD_MS + 160) {
+          const cssFade = Math.min(1, (elapsed - (MAIN_MS + HOLD_MS + 160)) / 260);
           wrap.style.opacity = String(Math.max(0, 1 - cssFade));
         }
       }
