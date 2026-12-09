@@ -73,6 +73,19 @@ function BlogArticleContent({ slug }: { slug: string }) {
               {article.tldr}
             </p>
           </div>
+
+          {article.githubRepoUrl && (
+            <div className="seo-hero-actions">
+              <a
+                href={article.githubRepoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--outline"
+              >
+                {article.githubRepoLabel || "Inspect Reference Repo on GitHub"} &rarr;
+              </a>
+            </div>
+          )}
         </div>
       </section>
 
@@ -222,6 +235,16 @@ function BlogArticleContent({ slug }: { slug: string }) {
             >
               Chat on WhatsApp
             </button>
+            {article.githubRepoUrl && (
+              <a
+                href={article.githubRepoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--outline"
+              >
+                {article.githubRepoLabel || "Inspect Reference Repo on GitHub"} &rarr;
+              </a>
+            )}
             {article.includeRestaurantDemoCta && (
               <SmartLink to="/restaurant-ai" className="btn btn--outline">
                 Inspect Restaurant Intelligence &rarr;

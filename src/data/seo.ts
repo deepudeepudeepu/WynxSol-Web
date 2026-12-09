@@ -722,10 +722,15 @@ export function buildRoutePreRenderHtml(
       )
       .join("\n");
 
+    const repoHtml = article.githubRepoUrl
+      ? `<p><a href="${escapeHtml(article.githubRepoUrl)}" style="color:#fff">${escapeHtml(article.githubRepoLabel || "Inspect Reference Repo on GitHub")}</a></p>`
+      : "";
+
     mainBody = `<main style="background:#000;color:#fff;font-family:sans-serif;padding:48px 24px;max-width:960px;margin:0 auto">
   <nav aria-label="Breadcrumb"><a href="/" style="color:#d4d4d8">Home</a> / <a href="/blog" style="color:#d4d4d8">Blog</a> / ${escapeHtml(article.category)}</nav>
   <h1>${escapeHtml(article.title)}</h1>
   <p><strong>TL;DR:</strong> ${escapeHtml(article.tldr)}</p>
+  ${repoHtml}
   ${sectionsHtml}
   ${renderFaqSectionHtml(article.faqs)}
 </main>`;

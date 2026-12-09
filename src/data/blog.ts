@@ -41,6 +41,8 @@ export interface BlogArticleData {
   tldr: string;
   sections: BlogSection[];
   relatedServiceSlugs: string[];
+  githubRepoUrl?: string;
+  githubRepoLabel?: string;
   includeRestaurantDemoCta?: boolean;
   ctaHeading: string;
   ctaDescription: string;
@@ -177,6 +179,8 @@ export const EscalateOrderExceptionInput = z.object({
       },
     ],
     relatedServiceSlugs: ["agentic-workflows", "ai-development", "system-integrations"],
+    githubRepoUrl: "https://github.com/wynxsol/wynxsol-agent-guardrails",
+    githubRepoLabel: "Inspect Reference Repo on GitHub",
     ctaHeading: "Engineer AI Agents Built for Production",
     ctaDescription:
       "If your team is resolving multi-step exceptions manually—or an internal agent pilot is stalled over governance and reliability—we can architect the production path.",
